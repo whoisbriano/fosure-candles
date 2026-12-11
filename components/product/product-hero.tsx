@@ -32,18 +32,23 @@ export function ProductHero({
           Duftnoten, alle vier Angebote und der Bestell-Button auf einem
           Laptop-Bildschirm (ca. 770 px Höhe) ohne Scrollen sichtbar, ohne
           dass die Kaufbox gequetscht wirkt. */}
-      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-4 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-5 lg:pt-2 lg:pb-24">
+      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-6 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:pb-24">
         <div className="lg:col-start-2 lg:row-start-1 lg:max-w-xl">
-          <RatingStars
-            average={product.rating.average}
-            count={product.rating.count}
-          />
-          <h1
-            id="product-title"
-            className="mt-2 font-heading text-5xl leading-none lg:text-6xl"
-          >
-            {product.name}
-          </h1>
+          {/* Bewertung rechts neben dem Namen statt in eigener Zeile: Die
+              gesparte Höhe geht in die Abstände zwischen den Blöcken. Am Handy
+              rutscht sie unter den Namen. */}
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+            <h1
+              id="product-title"
+              className="font-heading text-5xl leading-none lg:text-6xl"
+            >
+              {product.name}
+            </h1>
+            <RatingStars
+              average={product.rating.average}
+              count={product.rating.count}
+            />
+          </div>
         </div>
 
         <div className="lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
@@ -52,15 +57,18 @@ export function ProductHero({
 
         <div className="lg:col-start-2 lg:row-start-2 lg:max-w-xl">
           <p className="font-heading text-2xl leading-tight">{product.claim}</p>
-          <p className="mt-2 max-w-prose leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">
             {product.story}
           </p>
 
-          <div className="mt-6">
+          {/* Drei Gruppen mit klaren Abständen: Name, Duft (Claim, Text,
+              Noten) und Kauf. Innerhalb einer Gruppe 12–16 px, dazwischen
+              24–32 px. */}
+          <div className="mt-4">
             <ScentNotes notes={product.scent.keyNotes} />
           </div>
 
-          <div className="mt-4">
+          <div className="mt-8">
             <PurchasePanel
               offers={offers}
               initialOfferId={product.defaultOfferId}
@@ -68,14 +76,14 @@ export function ProductHero({
             />
           </div>
 
-          <div className="mt-4 flex justify-center">
+          <div className="mt-6 flex justify-center">
             <PaymentIcons />
           </div>
 
           {/* Eine Reihe aus vier gleichen Feldern, sobald die Spalte breit
               genug ist (Container-Abfrage statt Bildschirmbreite: Am Tablet
               ist die Spalte schmaler als am Handy quer). */}
-          <div className="@container mt-6 border-t border-border pt-6">
+          <div className="@container mt-8 border-t border-border pt-8">
             <ul className="grid grid-cols-2 gap-x-4 gap-y-6 text-center text-sm @lg:grid-cols-4 @lg:gap-x-0 @lg:divide-x @lg:divide-border">
               {BENEFITS.map(({ icon: Icon, text }) => (
                 <li

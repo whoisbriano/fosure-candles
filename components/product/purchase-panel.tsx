@@ -41,11 +41,11 @@ export function PurchasePanel({
     <div>
       <fieldset>
         <legend className="text-sm font-medium">Wähle dein Set</legend>
-        {/* Abstand 12 px: Die Marke „Bester Preis" sitzt auf der Oberkante
+        {/* Abstand 16 px: Die Marke „Bester Preis" sitzt auf der Oberkante
             ihrer Zeile und braucht Luft zur Zeile darüber.
             Container-Abfrage (@lg) statt Bildschirmbreite: Am Tablet ist die
             Kaufbox-Spalte schmaler als auf einem quer gehaltenen Handy. */}
-        <div className="@container mt-2 space-y-3">
+        <div className="@container mt-3 space-y-4">
           {offers.map((offer) => {
             const freeShipping =
               offer.orderable &&
@@ -157,7 +157,7 @@ export function PurchasePanel({
           asChild
           variant="cta"
           size="lg"
-          className="mt-3 h-12 w-full text-base font-semibold"
+          className="mt-4 h-12 w-full text-base font-semibold"
         >
           <a href={buildCartPermalink(selected.lines)}>
             <ShoppingBag aria-hidden />
@@ -165,13 +165,13 @@ export function PurchasePanel({
           </a>
         </Button>
       ) : (
-        <Button size="lg" className="mt-3 h-12 w-full text-base" disabled>
+        <Button size="lg" className="mt-4 h-12 w-full text-base" disabled>
           {selected.title}: bald bestellbar
         </Button>
       )}
       {/* Alles, was direkt zum Kauf gehört, steht mittig unter dem Button:
           erst die Lieferzeit, darunter klein Steuer und Versand. */}
-      <div className="mt-3 space-y-1 text-center">
+      <div className="mt-4 space-y-1 text-center">
         {selected.orderable ? <DeliveryEstimate /> : null}
         <p className="text-xs text-muted-foreground">
           inkl. MwSt.
