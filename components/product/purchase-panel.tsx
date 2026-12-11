@@ -164,7 +164,14 @@ export function PurchasePanel({
           className="mt-4 h-12 w-full text-base font-semibold"
         >
           <a href={buildCartPermalink(selected.lines)}>
-            Jetzt bestellen · {formatPrice(selected.total)}
+            {/* Ein gemeinsamer Span hält den MwSt.-Hinweis auf der Grundlinie
+                des Preises (der Button zentriert seine Kinder sonst einzeln).
+                Volle Deckkraft: Halbtransparentes Weiß auf Rot unterschreitet
+                bei kleiner Schrift den Mindestkontrast. */}
+            <span>
+              Jetzt bestellen · {formatPrice(selected.total)}{" "}
+              <span className="text-xs font-normal">inkl. MwSt.</span>
+            </span>
           </a>
         </Button>
       ) : (
@@ -172,10 +179,6 @@ export function PurchasePanel({
           {selected.title}: bald bestellbar
         </Button>
       )}
-      <p className="mt-3 text-center text-xs text-muted-foreground">
-        inkl. MwSt.
-      </p>
-
       {/* Fortschritt bis zum Gratis-Versand. Der Balken ist nur Grafik, die
           Aussage steht im Text darüber. Beim nicht bestellbaren Angebot bleibt
           der Platz reserviert, damit darunter nichts springt. */}

@@ -81,7 +81,7 @@ describe("PurchasePanel", () => {
       "href",
       "https://fosurecandles.com/cart/40623940567207:1"
     );
-    expect(checkoutLink()).toHaveTextContent(/30,00\s€/);
+    expect(checkoutLink()).toHaveTextContent(/30,00\s€ inkl\. MwSt\./);
     // Der Betrag steht fett in einem eigenen Element, deshalb den ganzen
     // Absatz lesen.
     expect(
