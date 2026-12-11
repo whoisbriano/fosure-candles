@@ -108,7 +108,11 @@ export function PurchasePanel({
                   <span className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm @lg:col-span-1">
                     {offer.savings ? (
                       <span className="rounded-sm bg-cta px-2 py-0.5 text-xs font-semibold text-cta-foreground">
-                        Spare {formatPriceShort(offer.savings)}
+                        {formatPriceShort(offer.savings)} Rabatt
+                        {/* Unter 1 % lieber gar keine Prozentangabe als "0 %". */}
+                        {offer.savingsPercent
+                          ? ` (${offer.savingsPercent}\u00a0%)`
+                          : null}
                       </span>
                     ) : null}
                     {freeShipping ? (

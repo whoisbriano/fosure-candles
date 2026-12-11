@@ -90,18 +90,18 @@ describe("PurchasePanel", () => {
   it("shows discount, former price and price per candle on the sets", () => {
     renderPanel();
     const double = row(/2 kerzen/i);
-    expect(double.getByText(/spare 5\s€/i)).toBeInTheDocument();
+    expect(double.getByText(/^5\s€ rabatt \(8\s%\)$/i)).toBeInTheDocument();
     expect(double.getByText(/60,00\s€/)).toBeInTheDocument();
     expect(double.getByText(/27,50\s€ pro kerze/i)).toBeInTheDocument();
     expect(double.getByText(/gratis-versand/i)).toBeInTheDocument();
 
     const triple = row(/3 kerzen/i);
-    expect(triple.getByText(/spare 15\s€/i)).toBeInTheDocument();
+    expect(triple.getByText(/^15\s€ rabatt \(16\s%\)$/i)).toBeInTheDocument();
     expect(triple.getByText(/90,00\s€/)).toBeInTheDocument();
     expect(triple.getByText(/25,00\s€ pro kerze/i)).toBeInTheDocument();
 
     const single = row(/1 kerze/i);
-    expect(single.queryByText(/spare/i)).toBeNull();
+    expect(single.queryByText(/rabatt/i)).toBeNull();
     expect(single.queryByText(/gratis-versand/i)).toBeNull();
   });
 

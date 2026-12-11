@@ -75,6 +75,15 @@ describe("buildOffers", () => {
     expect(byId(offers, "mini").savings).toBeUndefined();
   });
 
+  it("states the discount as a whole percent, rounded down so it never overstates", () => {
+    const offers = buildOffers(candle, plans);
+    // 5 von 60 € = 8,3 %, 15 von 90 € = 16,7 %
+    expect(byId(offers, "double").savingsPercent).toBe(8);
+    expect(byId(offers, "triple").savingsPercent).toBe(16);
+    expect(byId(offers, "single").savingsPercent).toBeUndefined();
+    expect(byId(offers, "mini").savingsPercent).toBeUndefined();
+  });
+
   it("states the price per candle", () => {
     const offers = buildOffers(candle, plans);
     expect(offers.map((offer) => offer.perCandle.amount)).toEqual([
@@ -107,6 +116,8 @@ describe("buildOffers", () => {
     expect(byId(offers, "single").total.amount).toBe(32.5);
     expect(byId(offers, "double").regularTotal?.amount).toBe(65);
     expect(byId(offers, "double").savings?.amount).toBe(10);
+    // 10 von 65 € = 15,4 %
+    expect(byId(offers, "double").savingsPercent).toBe(15);
   });
 
   it("never charges more for a set than for the same candles bought singly", () => {

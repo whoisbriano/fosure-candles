@@ -18,9 +18,19 @@ export type Offer = {
   // Nur gesetzt, wenn das Angebot günstiger ist als dieselben Kerzen einzeln.
   regularTotal?: Money;
   savings?: Money;
+  // Ganze Prozent, abgerundet: Die Anzeige darf den Rabatt nie größer machen,
+  // als er ist (8,3 % wird "8 %").
+  savingsPercent?: number;
 };
 
 const toCents = (amount: number) => Math.round(amount * 100) / 100;
+
+// In ganzen Cent rechnen, sonst macht z. B. 0,29 × 100 = 28,999… aus 29 % 28 %.
+function percentOff(regular: number, total: number): number {
+  const regularCents = Math.round(regular * 100);
+  const savingsCents = Math.round((regular - total) * 100);
+  return Math.floor((savingsCents * 100) / regularCents);
+}
 
 // Die Auswahl in der Kaufbox. Der Einzelpreis kommt live aus Shopify, die
 // Set-Preise stehen im Produkt. Ein Set kostet nie mehr als dieselben Kerzen
@@ -68,7 +78,11 @@ export function buildOffers(
       total: money(total),
       perCandle: money(total / plan.quantity),
       ...(discounted
-        ? { regularTotal: money(regular), savings: money(regular - total) }
+        ? {
+            regularTotal: money(regular),
+            savings: money(regular - total),
+            savingsPercent: percentOff(regular, total),
+          }
         : {}),
     };
   });
