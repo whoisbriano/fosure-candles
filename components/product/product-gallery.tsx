@@ -32,7 +32,7 @@ function GalleryVideo({ video, active }: GalleryVideoProps) {
       return;
     }
     // Browser dürfen Autoplay ablehnen (z. B. im Stromsparmodus). Dann bleibt
-    // das Standbild stehen und der Button bietet „abspielen“ an.
+    // das Standbild stehen, per Tastatur lässt sich das Video trotzdem starten.
     element.play().catch((error: unknown) => {
       if (error instanceof DOMException && error.name === "NotAllowedError") {
         setChoice("pause");
@@ -64,7 +64,13 @@ function GalleryVideo({ video, active }: GalleryVideoProps) {
         <button
           type="button"
           aria-label={playing ? "Video pausieren" : "Video abspielen"}
-          className={cn(glassButton, "right-4 bottom-4 flex")}
+          // Das Video läuft ohne sichtbaren Button. Wer per Tastatur dorthin
+          // springt, bekommt ihn eingeblendet: Bewegung, die länger als fünf
+          // Sekunden läuft, muss sich anhalten lassen (WCAG 2.2.2).
+          className={cn(
+            glassButton,
+            "pointer-events-none right-4 bottom-4 flex opacity-0 focus-visible:pointer-events-auto focus-visible:opacity-100"
+          )}
           onClick={() => setChoice(playing ? "pause" : "play")}
         >
           {playing ? (
