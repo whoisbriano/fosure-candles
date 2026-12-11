@@ -1,7 +1,8 @@
 import type { ProductContent, ProductImage } from "./types";
 
-// Stimmungs- und Duftnoten-Motive sind KI-generiert (Nano Banana 3) auf Basis
-// der Original-Produktfotos. Die beiden Shopify-Fotos bleiben als Referenz drin.
+// Alle Galerie- und Duftnoten-Motive sind KI-generiert (Nano Banana 3) auf
+// Basis der Original-Produktfotos aus dem Shop. Die alten Shop-Fotos selbst
+// zeigt die Seite nicht mehr (Brians Wunsch vom 11.12.2026).
 const keyVisual: ProductImage = {
   src: "/images/woodan/woodan-hero.jpg",
   alt: "Brennende Woodan Duftkerze auf dunklem Holz, umgeben von Tabakblättern, einem Glas Cognac, Nelken und Weihrauch",
@@ -102,11 +103,44 @@ export const woodan: ProductContent = {
   },
   // Stand Junip (Shopify-Metafeld junip.rating_*), 11.12.2026
   rating: { average: 5, count: 3 },
+  // Reihenfolge: Stimmung, Produkt klar, Größe, Wohnsituation, Details.
+  // Helle und dunkle Motive wechseln sich ab, damit die Galerie nicht
+  // eintönig wirkt. Alle Motive KI-generiert (Nano Banana 3), siehe oben.
   images: [
     keyVisual,
     {
+      src: "/images/woodan/woodan-packshot.jpg",
+      alt: "Woodan Duftkerze unangezündet im Klarglas mit weißem Bogen-Etikett auf einer hellen Travertinplatte",
+      width: 1600,
+      height: 2001,
+    },
+    {
+      src: "/images/woodan/woodan-hands.jpg",
+      alt: "Zwei Hände halten die brennende Woodan Duftkerze vor einem hellen Strickpullover und zeigen ihre Größe",
+      width: 1600,
+      height: 2001,
+    },
+    {
       src: "/images/woodan/woodan-lifestyle.jpg",
       alt: "Brennende Woodan Duftkerze auf einem Beistelltisch neben einem Ledersessel, daneben ein Buch und ein Glas Cognac",
+      width: 1600,
+      height: 2001,
+    },
+    {
+      src: "/images/woodan/woodan-desk.jpg",
+      alt: "Brennende Woodan Duftkerze tagsüber auf einem Eichenschreibtisch am Fenster, daneben ein Espresso und ein Lederbuch mit Füller",
+      width: 1600,
+      height: 2001,
+    },
+    {
+      src: "/images/woodan/woodan-top.jpg",
+      alt: "Brennende Woodan Duftkerze von oben mit gleichmäßig geschmolzenem Wachs, umgeben von Tabakblättern, Nelken, Rinde und Weihrauch",
+      width: 1600,
+      height: 2001,
+    },
+    {
+      src: "/images/woodan/woodan-sideboard.jpg",
+      alt: "Brennende Woodan Duftkerze auf einem Nussbaum-Sideboard neben Bildbänden, einer Schallplatte und einer Messinglampe",
       width: 1600,
       height: 2001,
     },
@@ -115,18 +149,6 @@ export const woodan: ProductContent = {
       alt: "Nahaufnahme der Flamme und des geschmolzenen Wachses der Woodan Duftkerze",
       width: 1600,
       height: 2001,
-    },
-    {
-      src: "https://cdn.shopify.com/s/files/1/0473/2616/7207/files/Fosure_Candles_Woodan_Duftkerze_Produktfoto.jpg?v=1748281840",
-      alt: "Woodan Duftkerze im Klarglas mit weißem Bogen-Etikett",
-      width: 2048,
-      height: 2048,
-    },
-    {
-      src: "https://cdn.shopify.com/s/files/1/0473/2616/7207/files/Fosure_Candles_Woodan_Duftkerze_brennend_auf_USM_Haller_TV_Board.jpg?v=1748281867",
-      alt: "Brennende Woodan Duftkerze auf einem Mondrian-Bildband auf einem Sideboard",
-      width: 2414,
-      height: 2414,
     },
   ],
   fallbackPurchase: {

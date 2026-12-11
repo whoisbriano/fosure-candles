@@ -190,18 +190,26 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
 
       {count > 1 ? (
         <div className="mt-4 flex items-end justify-between gap-4">
-          <ul className="flex gap-2 sm:gap-3">
+          {/* Ab sm teilen sich die Vorschaubilder die Zeile (höchstens 64 px
+              je Bild), am Handy behalten sie 48 px und die Reihe lässt sich
+              wischen. Das Polster hält den Fokusrahmen frei vom Abschneiden.
+              contain-inline-size: Die Reihe zählt nicht zur Breite der
+              Spalte, sonst schiebt sie am Handy die ganze Galerie breiter. */}
+          <ul className="-m-1 flex min-w-0 flex-1 gap-2 overflow-x-auto p-1 contain-inline-size sm:overflow-visible">
             {images.map((image, imageIndex) => {
               const isCurrent = imageIndex === index;
               return (
-                <li key={image.src}>
+                <li
+                  key={image.src}
+                  className="shrink-0 sm:max-w-16 sm:min-w-0 sm:flex-1"
+                >
                   <button
                     type="button"
                     aria-label={`Bild ${imageIndex + 1} anzeigen`}
                     aria-current={isCurrent ? "true" : undefined}
                     onClick={() => setIndex(imageIndex)}
                     className={cn(
-                      "relative block size-12 overflow-hidden rounded-sm bg-secondary ring-offset-2 ring-offset-background transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:size-16",
+                      "relative block size-12 overflow-hidden rounded-sm bg-secondary ring-offset-2 ring-offset-background transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:aspect-square sm:h-auto sm:w-full",
                       isCurrent
                         ? "ring-1 ring-foreground"
                         : "opacity-60 hover:opacity-100"
