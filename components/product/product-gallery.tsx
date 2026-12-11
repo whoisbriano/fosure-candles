@@ -103,7 +103,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
       <div className="relative aspect-60/71">
         <LabelFrame className="absolute inset-0 size-full text-foreground" />
         <div
-          className="absolute inset-x-1/15 inset-y-1/17 overflow-hidden rounded-t-label-arch bg-secondary"
+          className="group absolute inset-x-1/15 inset-y-1/17 overflow-hidden rounded-t-label-arch bg-secondary"
           role="group"
           aria-roledescription="Bildergalerie"
           aria-label="Produktbilder"
@@ -149,12 +149,14 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
             Bedienung per Tippen und Tastatur. Pfeile deshalb erst ab sm. */}
           {count > 1 ? (
             <>
+              {/* Pfeile erst beim Überfahren mit der Maus, per Tastatur beim
+                  Fokus. Am Handy wischt man, dort gibt es sie gar nicht. */}
               <button
                 type="button"
                 aria-label="Vorheriges Bild"
                 className={cn(
                   glassButton,
-                  "top-1/2 left-4 hidden -translate-y-1/2 sm:flex"
+                  "top-1/2 left-4 hidden -translate-y-1/2 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none sm:flex"
                 )}
                 onClick={() => go(-1)}
               >
@@ -165,7 +167,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                 aria-label="Nächstes Bild"
                 className={cn(
                   glassButton,
-                  "top-1/2 right-4 hidden -translate-y-1/2 sm:flex"
+                  "top-1/2 right-4 hidden -translate-y-1/2 opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100 motion-reduce:transition-none sm:flex"
                 )}
                 onClick={() => go(1)}
               >

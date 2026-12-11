@@ -193,33 +193,35 @@
   /*
     Duftwelten: Jede Kerze bekommt ihre eigene Stimmung. Die Klasse kommt auf
     den Seiten-Wrapper und überschreibt nur die Töne.
-    Woodan = Tabak, Cognac, Eiche: Papier in Marken-Sand, warmes Schwarz und
-    Cognac als Akzent. Die Dunkelheit liefern die Bilder, nicht die Seite.
+    Woodan = Tabak, Cognac, Eiche: fast weißes Papier mit einem Hauch Wärme,
+    warmes Schwarz und Cognac als Akzent. Die Dunkelheit liefern die Bilder,
+    nicht die Seite.
   */
   .scent-woodan {
-    --background: 47 24.3% 92.7%;
+    --background: 40 20% 99%;
     --foreground: 24 20% 8%;
 
-    --muted: 45 18% 87%;
+    --muted: 40 12% 95%;
     --muted-foreground: 30 8% 32%;
 
-    --popover: 48 33% 96%;
+    --popover: 0 0% 100%;
     --popover-foreground: 24 20% 8%;
 
-    --card: 48 33% 96%;
+    /* Hinterlegt das gewählte Angebot: einen Hauch dunkler als die Seite */
+    --card: 40 14% 97%;
     --card-foreground: 24 20% 8%;
 
-    --border: 42 14% 80%;
-    /* Rahmen von Bedienelementen ≥ 3:1 zum Hintergrund (WCAG 1.4.11) */
+    --border: 40 8% 88%;
+    /* Rahmen von Bedienelementen ≥ 3:1 zum Hintergrund (WCAG 1.4.11): 3.75:1 */
     --input: 35 8% 50%;
 
     --primary: 24 20% 8%;
-    --primary-foreground: 47 24.3% 92.7%;
+    --primary-foreground: 40 20% 99%;
 
-    --secondary: 45 18% 87%;
+    --secondary: 40 12% 95%;
     --secondary-foreground: 24 20% 8%;
 
-    --accent: 45 18% 87%;
+    --accent: 40 12% 95%;
     --accent-foreground: 24 20% 8%;
 
     --ring: 26 62% 30%;

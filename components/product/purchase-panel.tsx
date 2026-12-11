@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ShoppingBag, Truck } from "lucide-react";
+import { Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice, formatPriceShort } from "@/lib/format";
 import type { Offer } from "@/lib/products/offers";
@@ -160,7 +160,6 @@ export function PurchasePanel({
           className="mt-4 h-12 w-full text-base font-semibold"
         >
           <a href={buildCartPermalink(selected.lines)}>
-            <ShoppingBag aria-hidden />
             Jetzt bestellen · {formatPrice(selected.total)}
           </a>
         </Button>

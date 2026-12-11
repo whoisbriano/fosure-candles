@@ -40,7 +40,7 @@ export function ProductHero({
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h1
               id="product-title"
-              className="font-heading text-5xl leading-none lg:text-6xl"
+              className="font-heading text-4xl leading-none lg:text-5xl"
             >
               {product.name}
             </h1>
