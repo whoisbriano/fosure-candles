@@ -1,24 +1,21 @@
 ---
-status: unconfigured
+status: configured
 ---
 
 # Projekt
 
-> Diese Datei wird vom `/setup`-Wizard automatisch gefüllt.
-> **Nicht manuell editieren, bevor der Wizard gelaufen ist** — starte Claude Code, der Wizard meldet sich von selbst. Oder tippe `/setup`.
-
 ## Name
 
-_TBD_
+Fosure Candles
 
 ## Domain
 
-_TBD_
+lp.fosurecandles.com
 
 ## Scope
 
-_TBD_ (Software | E-Com | Website | Landingpage | Multistep-Formular | Sonstiges)
+landingpage
 
 ## Beschreibung
 
-_TBD — was wird hier gebaut? Wer nutzt es? Wofür? (1–2 Sätze)_
+Landingpages für Fosure Candles, ein junges Dufthaus aus Deutschland mit handgefertigten Duftkerzen in minimalistischem Design. Sie leiten Traffic in den Shopify-Shop (fosurecandles.com). Außerdem entstehen hier Produktbilder und die Marketing-Strategie. Zielgruppe: noch offen.

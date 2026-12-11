@@ -62,6 +62,7 @@
   /* next/font setzt --font-family-* auf <body>; Fallback, falls nicht geladen */
   --font-sans: var(--font-family-sans, ui-sans-serif), system-ui, sans-serif;
   --font-mono: var(--font-family-mono, ui-monospace), monospace;
+  --font-heading: var(--font-family-heading, ui-serif), serif;
 }
 
 @theme {
@@ -103,10 +104,10 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
 
-    --primary: 222.2 47.4% 11.2%;
+    --primary: 0 0% 4.3%;
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 210 40% 96.1%;
+    --secondary: 47 24.3% 92.7%;
     --secondary-foreground: 222.2 47.4% 11.2%;
 
     --accent: 210 40% 96.1%;
@@ -143,10 +144,10 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
 
-    --primary: 210 40% 98%;
+    --primary: 0 0% 95.7%;
     --primary-foreground: 222.2 47.4% 11.2%;
 
-    --secondary: 217.2 32.6% 17.5%;
+    --secondary: 47 24.3% 7.3%;
     --secondary-foreground: 210 40% 98%;
 
     --accent: 217.2 32.6% 17.5%;

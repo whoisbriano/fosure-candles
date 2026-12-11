@@ -1,8 +1,8 @@
 {
-  "name": "adicts-tech-template-2026",
+  "name": "fosure-candles",
   "version": "0.1.0",
   "private": true,
-  "description": "Claude-Code-First Repo-Template für moderne Web-Apps und Landingpages auf Vercel + Supabase + Sanity",
+  "description": "Landingpages für Fosure Candles, ein junges Dufthaus aus Deutschland mit handgefertigten Duftkerzen in minimalistischem Design. Sie leiten Traffic in den Shopify-Shop (fosurecandles.com). Außerdem entstehen hier Produktbilder und die Marketing-Strategie.",
   "license": "UNLICENSED",
   "author": "Adicts <brian@adicts.de>",
   "engines": {
