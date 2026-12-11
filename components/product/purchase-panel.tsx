@@ -43,9 +43,7 @@ export function PurchasePanel({
         {/* Nur für Screenreader: Die Karten erklären sich selbst, die Zeile
             gehört der Lieferzeit über dem Button. */}
         <legend className="sr-only">Wähle dein Set</legend>
-        {/* Abstand 16 px: Die Marke „Bester Preis" sitzt auf der Oberkante
-            ihrer Zeile und braucht Luft zur Zeile darüber.
-            Container-Abfrage (@lg) statt Bildschirmbreite: Am Tablet ist die
+        {/* Container-Abfrage (@lg) statt Bildschirmbreite: Am Tablet ist die
             Kaufbox-Spalte schmaler als auf einem quer gehaltenen Handy. */}
         <div className="@container space-y-4">
           {offers.map((offer) => {
@@ -55,7 +53,7 @@ export function PurchasePanel({
             return (
               <label
                 key={offer.id}
-                className="relative flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-2 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-checked:ring-1 has-checked:ring-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring @xs:gap-3 @xs:pr-4"
+                className="flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-2 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-checked:ring-1 has-checked:ring-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring @xs:gap-3 @xs:pr-4"
               >
                 <input
                   type="radio"
@@ -141,13 +139,6 @@ export function PurchasePanel({
                     ) : null}
                   </span>
                 </span>
-                {/* Steht im Code hinter dem Inhalt, damit Screenreader zuerst
-                    das Angebot und dann die Auszeichnung vorlesen. */}
-                {offer.bestValue ? (
-                  <span className="absolute -top-2 right-3 rounded-sm bg-foreground px-2 text-xs leading-4 font-medium text-background">
-                    Bester Preis pro Kerze
-                  </span>
-                ) : null}
               </label>
             );
           })}

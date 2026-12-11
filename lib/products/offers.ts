@@ -18,9 +18,6 @@ export type Offer = {
   // Nur gesetzt, wenn das Angebot günstiger ist als dieselben Kerzen einzeln.
   regularTotal?: Money;
   savings?: Money;
-  // Das vergünstigte Set mit dem niedrigsten Preis pro Kerze. Wird berechnet
-  // statt gepflegt, damit die Aussage auch nach einer Preisänderung stimmt.
-  bestValue: boolean;
 };
 
 const toCents = (amount: number) => Math.round(amount * 100) / 100;
@@ -38,7 +35,7 @@ export function buildOffers(
     currencyCode,
   });
 
-  const offers = plans.map((plan): Omit<Offer, "bestValue"> => {
+  return plans.map((plan) => {
     const base = {
       id: plan.id,
       title: plan.title,
@@ -75,14 +72,4 @@ export function buildOffers(
         : {}),
     };
   });
-
-  const cheapestPerCandle = Math.min(
-    ...offers
-      .filter((offer) => offer.savings)
-      .map((offer) => offer.perCandle.amount)
-  );
-  const best = offers.find(
-    (offer) => offer.savings && offer.perCandle.amount === cheapestPerCandle
-  );
-  return offers.map((offer) => ({ ...offer, bestValue: offer === best }));
 }

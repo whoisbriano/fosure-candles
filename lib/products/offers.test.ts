@@ -118,19 +118,4 @@ describe("buildOffers", () => {
     expect(byId(offers, "double").savings).toBeUndefined();
     expect(byId(offers, "double").regularTotal).toBeUndefined();
   });
-
-  it("marks the discounted set with the lowest price per candle as best value", () => {
-    const offers = buildOffers(candle, plans);
-    expect(
-      offers.filter((offer) => offer.bestValue).map((offer) => offer.id)
-    ).toEqual(["triple"]);
-  });
-
-  it("marks no best value when no set is cheaper than single candles", () => {
-    const offers = buildOffers(
-      { ...candle, price: { amount: 25, currencyCode: "EUR" } },
-      plans
-    );
-    expect(offers.some((offer) => offer.bestValue)).toBe(false);
-  });
 });

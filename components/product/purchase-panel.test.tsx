@@ -146,15 +146,6 @@ describe("PurchasePanel", () => {
     expect(screen.getByRole("button", { name: "Ausverkauft" })).toBeDisabled();
   });
 
-  it("flags only the set with the lowest price per candle", () => {
-    renderPanel();
-    expect(
-      row(/3 kerzen/i).getByText(/bester preis pro kerze/i)
-    ).toBeInTheDocument();
-    expect(row(/2 kerzen/i).queryByText(/bester preis/i)).toBeNull();
-    expect(row(/1 kerze/i).queryByText(/bester preis/i)).toBeNull();
-  });
-
   it("tells in the list that the mini candle cannot be ordered yet", () => {
     renderPanel();
     expect(
