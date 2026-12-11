@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Onest } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/app/globals.css";
@@ -13,7 +13,7 @@ const fontHeading = Instrument_Serif({
   display: "swap",
 });
 
-const fontSans = Inter({
+const fontSans = Onest({
   subsets: ["latin"],
   variable: "--font-family-sans",
   display: "swap",
