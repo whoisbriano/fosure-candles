@@ -18,7 +18,7 @@ export function RatingStars({ average, count }: RatingStarsProps) {
             key={index}
             className={
               index < Math.round(average)
-                ? "size-4 fill-scent text-scent"
+                ? "size-4 fill-rating text-rating"
                 : "size-4 text-border"
             }
           />

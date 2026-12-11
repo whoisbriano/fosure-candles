@@ -56,6 +56,7 @@
   --color-warning-foreground: hsl(var(--warning-foreground));
 
   --color-scent: hsl(var(--scent));
+  --color-rating: hsl(var(--rating));
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -129,6 +130,10 @@
 
     /* Akzentfarbe der jeweiligen Duftwelt, siehe .scent-* unten */
     --scent: 30 45% 38%;
+
+    /* Bewertungssterne. Gelb hat auf hellem Grund wenig Kontrast, deshalb
+       steht die Note immer zusätzlich als Text daneben. */
+    --rating: 43 96% 50%;
 
     --radius: 0.5rem;
   }

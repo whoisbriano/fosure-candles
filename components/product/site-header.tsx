@@ -5,12 +5,12 @@ import Image from "next/image";
 export function SiteHeader() {
   return (
     <header>
-      <div className="container mx-auto flex h-20 max-w-7xl items-center justify-center">
+      <div className="container mx-auto flex h-14 max-w-7xl items-center justify-center">
         <Image
           src="/logos/fosure-wordmark.svg"
           alt="Fosure Candles"
-          width={176}
-          height={44}
+          width={144}
+          height={36}
           priority
           className="dark:invert"
         />

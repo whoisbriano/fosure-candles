@@ -46,7 +46,7 @@ export function PurchasePanel({
             return (
               <label
                 key={offer.id}
-                className="flex cursor-pointer items-center gap-4 rounded-md border border-border px-4 py-3 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+                className="flex cursor-pointer items-center gap-4 rounded-md border border-border px-4 py-1.5 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
               >
                 <input
                   type="radio"
@@ -84,7 +84,7 @@ export function PurchasePanel({
         </div>
       </fieldset>
 
-      <Button asChild size="lg" className="mt-4 h-14 w-full text-base">
+      <Button asChild size="lg" className="mt-3 h-12 w-full text-base">
         <a href={buildCartPermalink(selected.lines)}>
           <ShoppingBag aria-hidden />
           Jetzt bestellen · {formatPrice(selected.total)}

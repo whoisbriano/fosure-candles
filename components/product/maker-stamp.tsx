@@ -10,7 +10,7 @@ export function MakerStamp({ className }: { className?: string }) {
       role="img"
       aria-label="Handgegossen im Herzen Deutschlands"
       className={cn(
-        "relative flex size-24 -rotate-12 items-center justify-center rounded-full border border-foreground bg-background text-foreground sm:size-28",
+        "relative flex size-24 -rotate-12 items-center justify-center rounded-full border border-foreground bg-background text-foreground sm:size-28 lg:size-24",
         className
       )}
     >
