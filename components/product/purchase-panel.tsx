@@ -172,14 +172,41 @@ export function PurchasePanel({
           {selected.title}: bald bestellbar
         </Button>
       )}
-      <p className="mt-4 text-center text-xs text-muted-foreground">
+      <p className="mt-3 text-center text-xs text-muted-foreground">
         inkl. MwSt.
-        {selected.orderable
-          ? shipping.reached
-            ? " · Kostenloser Versand innerhalb Deutschlands"
-            : ` · Noch ${formatPrice({ ...selected.total, amount: shipping.remaining })} bis zum kostenlosen Versand (DE)`
-          : null}
       </p>
+
+      {/* Fortschritt bis zum Gratis-Versand. Der Balken ist nur Grafik, die
+          Aussage steht im Text darüber. Beim nicht bestellbaren Angebot bleibt
+          der Platz reserviert, damit darunter nichts springt. */}
+      <div className={cn("mt-6", !selected.orderable && "invisible")}>
+        <p className="text-center text-sm">
+          {shipping.reached ? (
+            "Kostenloser Versand innerhalb Deutschlands"
+          ) : (
+            <>
+              Noch{" "}
+              <span className="font-semibold whitespace-nowrap">
+                {formatPrice({
+                  ...selected.total,
+                  amount: shipping.remaining,
+                })}
+              </span>{" "}
+              bis zum kostenlosen Versand (DE)
+            </>
+          )}
+        </p>
+        <div
+          aria-hidden
+          className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"
+        >
+          <div
+            data-testid="free-shipping-bar"
+            className="h-full rounded-full bg-foreground transition-[width] duration-300 ease-out motion-reduce:transition-none"
+            style={{ width: `${Math.round(shipping.progress * 100)}%` }}
+          />
+        </div>
+      </div>
     </div>
   );
 }

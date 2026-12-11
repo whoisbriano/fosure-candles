@@ -82,8 +82,16 @@ describe("PurchasePanel", () => {
       "https://fosurecandles.com/cart/40623940567207:1"
     );
     expect(checkoutLink()).toHaveTextContent(/30,00\s€/);
+    // Der Betrag steht fett in einem eigenen Element, deshalb den ganzen
+    // Absatz lesen.
     expect(
-      screen.getByText(/noch 20,00\s€ bis zum kostenlosen versand/i)
+      screen.getByText(
+        (_, element) =>
+          element?.tagName === "P" &&
+          /^noch 20,00\s€ bis zum kostenlosen versand/i.test(
+            element.textContent ?? ""
+          )
+      )
     ).toBeInTheDocument();
   });
 
@@ -103,6 +111,15 @@ describe("PurchasePanel", () => {
     const single = row(/1 kerze/i);
     expect(single.queryByText(/rabatt/i)).toBeNull();
     expect(single.queryByText(/gratis-versand/i)).toBeNull();
+  });
+
+  it("fills the free-shipping bar up to the threshold of 50 €", async () => {
+    const user = userEvent.setup();
+    renderPanel();
+    const bar = screen.getByTestId("free-shipping-bar");
+    expect(bar).toHaveStyle({ width: "60%" });
+    await user.click(screen.getByRole("radio", { name: /2 kerzen/i }));
+    expect(bar).toHaveStyle({ width: "100%" });
   });
 
   it("switches to two candles with the set price and free shipping", async () => {
