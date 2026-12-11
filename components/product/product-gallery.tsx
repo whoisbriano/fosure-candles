@@ -170,7 +170,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
       </div>
 
       {count > 1 ? (
-        <div className="mt-3 flex items-end justify-between gap-4">
+        <div className="mt-4 flex items-end justify-between gap-4">
           <ul className="flex gap-2 sm:gap-3">
             {images.map((image, imageIndex) => {
               const isCurrent = imageIndex === index;
@@ -182,7 +182,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                     aria-current={isCurrent ? "true" : undefined}
                     onClick={() => setIndex(imageIndex)}
                     className={cn(
-                      "relative block h-16 w-12 overflow-hidden rounded-t-full bg-secondary ring-offset-2 ring-offset-background transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:h-20 sm:w-16 lg:h-16 lg:w-12",
+                      "relative block h-16 w-12 overflow-hidden rounded-t-full bg-secondary ring-offset-2 ring-offset-background transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:h-20 sm:w-16",
                       isCurrent
                         ? "ring-1 ring-foreground"
                         : "opacity-60 hover:opacity-100"

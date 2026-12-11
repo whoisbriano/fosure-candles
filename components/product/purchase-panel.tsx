@@ -38,7 +38,7 @@ export function PurchasePanel({
         <legend className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
           Wähle dein Set
         </legend>
-        <div className="mt-3 space-y-2">
+        <div className="mt-2 space-y-2">
           {offers.map((offer) => {
             const freeShipping = getFreeShippingProgress(
               offer.total.amount
@@ -46,7 +46,7 @@ export function PurchasePanel({
             return (
               <label
                 key={offer.id}
-                className="flex cursor-pointer items-center gap-4 rounded-md border border-border px-4 py-1.5 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+                className="flex cursor-pointer items-center gap-4 rounded-md border border-border px-4 py-3 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
               >
                 <input
                   type="radio"

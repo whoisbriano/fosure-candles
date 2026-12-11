@@ -9,7 +9,7 @@ export function ScentTeaser({ tiers }: { tiers: ScentTier[] }) {
   return (
     <a
       href="#duft"
-      className="group flex items-center gap-3 border-y border-border py-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-hidden"
+      className="group flex items-center gap-3 border-y border-border py-3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-hidden"
     >
       <span className="grid flex-1 grid-cols-3 gap-3">
         {tiers.map((tier) => (

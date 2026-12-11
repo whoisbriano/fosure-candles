@@ -28,11 +28,12 @@ export function ProductHero({
 }: ProductHeroProps) {
   return (
     <section aria-labelledby="product-title">
-      {/* Bild und Kaufbox sind am Desktop je höchstens max-w-md breit und
-          stehen mittig nebeneinander. So passt alles bis zum Bestell-Button
-          ohne Scrollen auf einen Laptop-Bildschirm (ca. 770 px Höhe). */}
-      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-3 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-5 lg:pb-24">
-        <div className="lg:col-start-2 lg:row-start-1 lg:max-w-md">
+      {/* Das Bild ist am Desktop auf max-w-lg begrenzt (640 px hoch): So
+          bleiben Bild, Duftnoten, Set-Auswahl und Bestell-Button auf einem
+          Laptop-Bildschirm (ca. 770 px Höhe) ohne Scrollen sichtbar, ohne
+          dass die Kaufbox gequetscht wirkt. */}
+      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-4 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-5 lg:pb-24">
+        <div className="lg:col-start-2 lg:row-start-1 lg:max-w-xl">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             {product.kind}
           </p>
@@ -50,22 +51,22 @@ export function ProductHero({
           </div>
         </div>
 
-        <div className="relative lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-md lg:self-start lg:justify-self-end">
+        <div className="relative lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
           <MakerStamp className="absolute top-0 right-0 z-10 lg:-right-6" />
           <ProductGallery images={product.images} />
         </div>
 
-        <div className="lg:col-start-2 lg:row-start-2 lg:max-w-md">
+        <div className="lg:col-start-2 lg:row-start-2 lg:max-w-xl">
           <p className="font-heading text-2xl leading-tight">{product.claim}</p>
           <p className="mt-2 max-w-prose leading-relaxed text-muted-foreground">
             {product.story}
           </p>
 
-          <div className="mt-4">
+          <div className="mt-6">
             <ScentTeaser tiers={product.scent.tiers} />
           </div>
 
-          <div className="mt-4">
+          <div className="mt-6">
             <PurchasePanel
               offers={offers}
               availableForSale={availableForSale}
