@@ -8,11 +8,7 @@ const STEP_OFFSET = ["", "lg:mt-12", "lg:mt-24"];
 
 export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
   return (
-    <section
-      id="duft"
-      aria-labelledby="scent-title"
-      className="scroll-mt-8 border-t border-border"
-    >
+    <section id="duft" aria-labelledby="scent-title" className="scroll-mt-8">
       <div className="container mx-auto grid max-w-7xl gap-12 py-16 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-4">
           <p className="font-mono text-xs tracking-widest text-scent uppercase">
@@ -38,16 +34,14 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
               key={tier.id}
               className={`flex gap-6 sm:block ${STEP_OFFSET[index] ?? ""}`}
             >
-              <div className="w-28 shrink-0 self-start rounded-t-full border border-scent/40 p-1.5 sm:w-auto sm:p-2">
-                <div className="relative aspect-4/5 overflow-hidden rounded-t-full bg-secondary">
-                  <Image
-                    src={tier.image.src}
-                    alt={tier.image.alt}
-                    fill
-                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 112px"
-                    className="object-cover"
-                  />
-                </div>
+              <div className="relative aspect-4/5 w-28 shrink-0 self-start overflow-hidden rounded-t-full bg-secondary sm:w-auto">
+                <Image
+                  src={tier.image.src}
+                  alt={tier.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 112px"
+                  className="object-cover"
+                />
               </div>
               <div className="sm:mt-6">
                 <p className="font-mono text-xs tracking-widest text-scent uppercase">
@@ -62,12 +56,9 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {tier.description}
                 </p>
-                <ul className="mt-4 flex flex-wrap gap-2">
+                <ul className="mt-4 flex flex-wrap gap-x-2 font-mono text-xs">
                   {tier.notes.map((note) => (
-                    <li
-                      key={note}
-                      className="rounded-full border border-border px-3 py-1 font-mono text-xs"
-                    >
+                    <li key={note} className="not-last:after:content-[',']">
                       {note}
                     </li>
                   ))}

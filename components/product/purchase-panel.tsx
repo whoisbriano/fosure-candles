@@ -46,7 +46,7 @@ export function PurchasePanel({
             return (
               <label
                 key={offer.id}
-                className="flex cursor-pointer items-center gap-4 rounded-md border border-input px-4 py-3 transition-colors hover:border-foreground has-checked:border-scent has-checked:bg-scent/10 has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+                className="flex cursor-pointer items-center gap-4 rounded-md border border-border px-4 py-3 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
               >
                 <input
                   type="radio"
@@ -58,7 +58,7 @@ export function PurchasePanel({
                 />
                 <span
                   aria-hidden
-                  className="flex size-4 shrink-0 items-center justify-center rounded-full border border-input peer-checked:border-scent peer-checked:[&>span]:bg-scent"
+                  className="flex size-4 shrink-0 items-center justify-center rounded-full border border-input peer-checked:border-foreground peer-checked:[&>span]:bg-foreground"
                 >
                   <span className="size-2 rounded-full" />
                 </span>
@@ -96,23 +96,12 @@ export function PurchasePanel({
 
       <div className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
         <DeliveryEstimate />
-        <div>
-          <p className="flex items-center gap-3">
-            <Truck className="size-4 shrink-0 text-scent" aria-hidden />
-            {shipping.reached
-              ? "Dein Versand innerhalb Deutschlands ist kostenlos."
-              : `Noch ${formatPrice({ ...selected.total, amount: shipping.remaining })} bis zum kostenlosen Versand (DE).`}
-          </p>
-          <div
-            className="mt-2 ml-7 h-1 overflow-hidden rounded-full bg-secondary"
-            aria-hidden
-          >
-            <div
-              className="h-full origin-left bg-scent transition-transform duration-300 ease-out motion-reduce:transition-none"
-              style={{ transform: `scaleX(${shipping.progress})` }}
-            />
-          </div>
-        </div>
+        <p className="flex items-center gap-3">
+          <Truck className="size-4 shrink-0 text-scent" aria-hidden />
+          {shipping.reached
+            ? "Dein Versand innerhalb Deutschlands ist kostenlos."
+            : `Noch ${formatPrice({ ...selected.total, amount: shipping.remaining })} bis zum kostenlosen Versand (DE).`}
+        </p>
       </div>
     </div>
   );

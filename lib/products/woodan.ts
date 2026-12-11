@@ -7,6 +7,11 @@ const keyVisual: ProductImage = {
   alt: "Brennende Woodan Duftkerze auf dunklem Holz, umgeben von Tabakblättern, einem Glas Cognac, Nelken und Weihrauch",
   width: 1600,
   height: 2001,
+  // Dasselbe Motiv als Loop: Kamera steht, nur die Flamme bewegt sich.
+  video: {
+    mp4: "/videos/woodan/woodan-flame.mp4",
+    webm: "/videos/woodan/woodan-flame.webm",
+  },
 };
 
 export const woodan: ProductContent = {

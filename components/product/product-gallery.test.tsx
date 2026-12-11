@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -52,5 +52,79 @@ describe("ProductGallery", () => {
   it("hides navigation for a single image", () => {
     render(<ProductGallery images={[images[0]!]} />);
     expect(screen.queryByRole("button", { name: "Nächstes Bild" })).toBeNull();
+  });
+});
+
+describe("ProductGallery with a video on the first slide", () => {
+  const withVideo = [
+    { ...images[0]!, video: { mp4: "/videos/flame.mp4" } },
+    images[1]!,
+  ];
+
+  const stubReducedMotion = (reduce: boolean) =>
+    vi.stubGlobal("matchMedia", (query: string) => ({
+      matches: reduce && query.includes("reduce"),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+
+  let play: ReturnType<typeof vi.spyOn>;
+  let pause: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    play = vi
+      .spyOn(HTMLMediaElement.prototype, "play")
+      .mockResolvedValue(undefined);
+    pause = vi
+      .spyOn(HTMLMediaElement.prototype, "pause")
+      .mockImplementation(() => {});
+    stubReducedMotion(false);
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("plays the video muted and in a loop", () => {
+    const { container } = render(<ProductGallery images={withVideo} />);
+    const video = container.querySelector("video");
+    expect(video).not.toBeNull();
+    expect(video?.muted).toBe(true);
+    expect(video?.loop).toBe(true);
+    expect(play).toHaveBeenCalled();
+  });
+
+  it("lets the visitor pause and resume the video", async () => {
+    const user = userEvent.setup();
+    render(<ProductGallery images={withVideo} />);
+    await user.click(screen.getByRole("button", { name: "Video pausieren" }));
+    expect(pause).toHaveBeenCalled();
+
+    play.mockClear();
+    await user.click(screen.getByRole("button", { name: "Video abspielen" }));
+    expect(play).toHaveBeenCalled();
+    expect(
+      screen.getByRole("button", { name: "Video pausieren" })
+    ).toBeInTheDocument();
+  });
+
+  it("does not start by itself when the visitor prefers reduced motion", () => {
+    stubReducedMotion(true);
+    render(<ProductGallery images={withVideo} />);
+    expect(play).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole("button", { name: "Video abspielen" })
+    ).toBeInTheDocument();
+  });
+
+  it("stops the video when another image is shown", async () => {
+    const user = userEvent.setup();
+    render(<ProductGallery images={withVideo} />);
+    pause.mockClear();
+    await user.click(screen.getByRole("button", { name: "Nächstes Bild" }));
+    expect(pause).toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: /^Video/ })).toBeNull();
   });
 });

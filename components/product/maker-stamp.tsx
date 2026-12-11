@@ -1,7 +1,7 @@
 import { Flame } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Runder Stempel wie ein Prägesiegel. Der Text läuft über einen SVG-Pfad im
+// Runder Tintenstempel. Der Text läuft über einen SVG-Pfad im
 // Kreis (Maße in viewBox-Einheiten, `textLength` verteilt ihn auf den Umfang),
 // die Aussage selbst steht im aria-label.
 export function MakerStamp({ className }: { className?: string }) {
@@ -10,7 +10,7 @@ export function MakerStamp({ className }: { className?: string }) {
       role="img"
       aria-label="Handgegossen im Herzen Deutschlands"
       className={cn(
-        "relative flex size-24 -rotate-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg sm:size-28",
+        "relative flex size-24 -rotate-12 items-center justify-center rounded-full border border-foreground bg-background text-foreground sm:size-28",
         className
       )}
     >

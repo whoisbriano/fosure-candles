@@ -70,7 +70,6 @@
 @theme {
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
-  --animate-flame-glow: flame-glow 5s ease-in-out infinite;
 
   @keyframes accordion-down {
     from {
@@ -86,18 +85,6 @@
     }
     to {
       height: 0;
-    }
-  }
-  @keyframes flame-glow {
-    0%,
-    100% {
-      opacity: 0.75;
-    }
-    35% {
-      opacity: 1;
-    }
-    60% {
-      opacity: 0.85;
     }
   }
 }
@@ -184,38 +171,39 @@
   }
 
   /*
-    Duftwelten: Jede Kerze bekommt ihre eigene Stimmung. Wird zusammen mit
-    `.dark` auf den Seiten-Wrapper gesetzt und überschreibt nur die Töne.
-    Woodan = Tabak, Cognac, Eiche: warmes Fast-Schwarz, Papier-Weiß, Cognac.
+    Duftwelten: Jede Kerze bekommt ihre eigene Stimmung. Die Klasse kommt auf
+    den Seiten-Wrapper und überschreibt nur die Töne.
+    Woodan = Tabak, Cognac, Eiche: Papier in Marken-Sand, warmes Schwarz und
+    Cognac als Akzent. Die Dunkelheit liefern die Bilder, nicht die Seite.
   */
   .scent-woodan {
-    --background: 24 22% 5%;
-    --foreground: 40 30% 93%;
+    --background: 47 24.3% 92.7%;
+    --foreground: 24 20% 8%;
 
-    --muted: 24 14% 11%;
-    --muted-foreground: 34 14% 68%;
+    --muted: 45 18% 87%;
+    --muted-foreground: 30 8% 32%;
 
-    --popover: 24 18% 8%;
-    --popover-foreground: 40 30% 93%;
+    --popover: 48 33% 96%;
+    --popover-foreground: 24 20% 8%;
 
-    --card: 24 18% 8%;
-    --card-foreground: 40 30% 93%;
+    --card: 48 33% 96%;
+    --card-foreground: 24 20% 8%;
 
-    --border: 28 14% 18%;
+    --border: 42 14% 80%;
     /* Rahmen von Bedienelementen ≥ 3:1 zum Hintergrund (WCAG 1.4.11) */
-    --input: 30 12% 42%;
+    --input: 35 8% 50%;
 
-    --primary: 47 24.3% 92.7%;
-    --primary-foreground: 0 0% 4.3%;
+    --primary: 24 20% 8%;
+    --primary-foreground: 47 24.3% 92.7%;
 
-    --secondary: 24 14% 12%;
-    --secondary-foreground: 40 30% 93%;
+    --secondary: 45 18% 87%;
+    --secondary-foreground: 24 20% 8%;
 
-    --accent: 24 14% 14%;
-    --accent-foreground: 40 30% 93%;
+    --accent: 45 18% 87%;
+    --accent-foreground: 24 20% 8%;
 
-    --ring: 30 68% 58%;
-    --scent: 30 68% 58%;
+    --ring: 26 62% 30%;
+    --scent: 26 62% 30%;
   }
 }
 
@@ -232,13 +220,4 @@
       "rlig" 1,
       "calt" 1;
   }
-}
-
-/* Warmer Kerzenschein hinter Bildern, in der Akzentfarbe der Duftwelt. */
-@utility scent-glow {
-  background: radial-gradient(
-    closest-side,
-    hsl(var(--scent) / 0.28),
-    transparent
-  );
 }

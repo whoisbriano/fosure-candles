@@ -27,18 +27,9 @@ export function ProductHero({
   availableForSale,
 }: ProductHeroProps) {
   return (
-    <section
-      aria-labelledby="product-title"
-      className="relative isolate overflow-x-clip"
-    >
-      {/* Kerzenschein hinter dem Bild: zeigt, dass hier etwas brennt. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute top-1/3 left-1/2 -z-10 size-200 -translate-x-1/2 -translate-y-1/2 scent-glow motion-safe:animate-flame-glow lg:left-1/4"
-      />
-
-      <div className="container mx-auto grid max-w-7xl gap-x-12 gap-y-8 pt-2 pb-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:pb-24">
-        <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:pt-8">
+    <section aria-labelledby="product-title">
+      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-8 pt-4 pb-16 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:pb-24">
+        <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:pt-12">
           <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
             {product.kind}
           </p>
@@ -61,29 +52,8 @@ export function ProductHero({
         </div>
 
         <div className="relative lg:sticky lg:top-8 lg:col-span-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start">
-          <MakerStamp className="absolute top-0 right-0 z-10 sm:right-4" />
-          <ProductGallery
-            images={product.images}
-            overlay={
-              // Mobil richtet sich die Kachelbreite nach dem Inhalt ("Deutschland"
-              // braucht mehr Platz als "220 g"), ab sm sind alle gleich breit.
-              <dl className="flex gap-2">
-                {product.facts.map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="grow rounded-md border border-white/20 bg-black/40 p-2 text-white backdrop-blur-md sm:basis-0 sm:p-3"
-                  >
-                    <dt className="font-mono text-xs tracking-wide text-white/70 uppercase">
-                      {fact.label}
-                    </dt>
-                    <dd className="mt-1 text-xs font-semibold whitespace-nowrap sm:text-sm">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            }
-          />
+          <MakerStamp className="absolute top-0 right-0 z-10" />
+          <ProductGallery images={product.images} />
         </div>
 
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-2">

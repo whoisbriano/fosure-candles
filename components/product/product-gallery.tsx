@@ -1,25 +1,85 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
-import type { ProductImage } from "@/lib/products/types";
+import type { ProductImage, ProductVideo } from "@/lib/products/types";
 
 const SWIPE_THRESHOLD_PX = 50;
 
-const navButton =
-  "absolute top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-colors hover:bg-black/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden";
+// Liegt auf hellen wie dunklen Fotos: dunkles Glas, weißes Icon, und ein
+// zweifarbiger Fokus-Ring, der auf beidem sichtbar bleibt.
+const glassButton =
+  "absolute size-11 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-hidden";
 
-type ProductGalleryProps = {
-  images: ProductImage[];
-  // Liegt über dem Bild, z. B. Fakten-Kacheln am unteren Rand.
-  overlay?: ReactNode;
-};
+type GalleryVideoProps = { video: ProductVideo; active: boolean };
 
-// Der Bogen greift die Form des Fosure-Etiketts auf, inklusive der feinen
-// zweiten Rahmenlinie.
-export function ProductGallery({ images, overlay }: ProductGalleryProps) {
+function GalleryVideo({ video, active }: GalleryVideoProps) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reducedMotion = usePrefersReducedMotion();
+  // null = der Besucher hat nichts gewählt, dann gilt seine Systemeinstellung.
+  const [choice, setChoice] = useState<"play" | "pause" | null>(null);
+  const [hasFrame, setHasFrame] = useState(false);
+  const playing = active && (choice ? choice === "play" : !reducedMotion);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    if (!playing) {
+      element.pause();
+      return;
+    }
+    // Browser dürfen Autoplay ablehnen (z. B. im Stromsparmodus). Dann bleibt
+    // das Standbild stehen und der Button bietet „abspielen“ an.
+    element.play().catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === "NotAllowedError") {
+        setChoice("pause");
+      }
+    });
+  }, [playing]);
+
+  return (
+    <>
+      <video
+        ref={ref}
+        muted
+        loop
+        playsInline
+        // Lädt erst mit play(), damit das Poster-Bild zuerst da ist (LCP).
+        preload="none"
+        aria-hidden
+        tabIndex={-1}
+        onPlaying={() => setHasFrame(true)}
+        className={cn(
+          "absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
+          active && hasFrame ? "opacity-100" : "opacity-0"
+        )}
+      >
+        {video.webm ? <source src={video.webm} type="video/webm" /> : null}
+        <source src={video.mp4} type="video/mp4" />
+      </video>
+      {active ? (
+        <button
+          type="button"
+          aria-label={playing ? "Video pausieren" : "Video abspielen"}
+          className={cn(glassButton, "right-4 bottom-4 flex")}
+          onClick={() => setChoice(playing ? "pause" : "play")}
+        >
+          {playing ? (
+            <Pause className="size-4" aria-hidden />
+          ) : (
+            <Play className="size-4" aria-hidden />
+          )}
+        </button>
+      ) : null}
+    </>
+  );
+}
+
+// Der Bogen greift die Form des Fosure-Etiketts auf.
+export function ProductGallery({ images }: { images: ProductImage[] }) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const count = images.length;
@@ -30,67 +90,77 @@ export function ProductGallery({ images, overlay }: ProductGalleryProps) {
 
   return (
     <div>
-      <div className="rounded-t-full border border-scent/40 p-2 sm:p-3">
-        <div
-          className="relative aspect-4/5 overflow-hidden rounded-t-full bg-secondary"
-          role="group"
-          aria-roledescription="Bildergalerie"
-          aria-label="Produktbilder"
-          onTouchStart={(event) => {
-            touchStartX.current = event.touches[0]?.clientX ?? null;
-          }}
-          onTouchEnd={(event) => {
-            const start = touchStartX.current;
-            const end = event.changedTouches[0]?.clientX;
-            touchStartX.current = null;
-            if (start === null || end === undefined || count < 2) return;
-            const delta = end - start;
-            if (Math.abs(delta) >= SWIPE_THRESHOLD_PX) go(delta < 0 ? 1 : -1);
-          }}
-        >
-          {images.map((image, imageIndex) => (
-            <Image
+      <div
+        className="relative aspect-4/5 overflow-hidden rounded-t-full bg-secondary"
+        role="group"
+        aria-roledescription="Bildergalerie"
+        aria-label="Produktbilder"
+        onTouchStart={(event) => {
+          touchStartX.current = event.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(event) => {
+          const start = touchStartX.current;
+          const end = event.changedTouches[0]?.clientX;
+          touchStartX.current = null;
+          if (start === null || end === undefined || count < 2) return;
+          const delta = end - start;
+          if (Math.abs(delta) >= SWIPE_THRESHOLD_PX) go(delta < 0 ? 1 : -1);
+        }}
+      >
+        {images.map((image, imageIndex) => (
+          <Image
+            key={image.src}
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority={imageIndex === 0}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            aria-hidden={imageIndex !== index}
+            className={cn(
+              "object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
+              imageIndex === index ? "opacity-100" : "opacity-0"
+            )}
+          />
+        ))}
+
+        {images.map((image, imageIndex) =>
+          image.video ? (
+            <GalleryVideo
               key={image.src}
-              src={image.src}
-              alt={image.alt}
-              fill
-              priority={imageIndex === 0}
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              aria-hidden={imageIndex !== index}
-              className={cn(
-                "object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
-                imageIndex === index ? "opacity-100" : "opacity-0"
-              )}
+              video={image.video}
+              active={imageIndex === index}
             />
-          ))}
+          ) : null
+        )}
 
-          {count > 1 ? (
-            <>
-              <button
-                type="button"
-                aria-label="Vorheriges Bild"
-                className={cn(navButton, "left-4")}
-                onClick={() => go(-1)}
-              >
-                <ChevronLeft className="size-5" aria-hidden />
-              </button>
-              <button
-                type="button"
-                aria-label="Nächstes Bild"
-                className={cn(navButton, "right-4")}
-                onClick={() => go(1)}
-              >
-                <ChevronRight className="size-5" aria-hidden />
-              </button>
-            </>
-          ) : null}
-
-          {overlay ? (
-            <div className="pointer-events-none absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4">
-              {overlay}
-            </div>
-          ) : null}
-        </div>
+        {/* Auf dem Handy wird gewischt, die Vorschaubilder bleiben als
+            Bedienung per Tippen und Tastatur. Pfeile deshalb erst ab sm. */}
+        {count > 1 ? (
+          <>
+            <button
+              type="button"
+              aria-label="Vorheriges Bild"
+              className={cn(
+                glassButton,
+                "top-1/2 left-4 hidden -translate-y-1/2 sm:flex"
+              )}
+              onClick={() => go(-1)}
+            >
+              <ChevronLeft className="size-5" aria-hidden />
+            </button>
+            <button
+              type="button"
+              aria-label="Nächstes Bild"
+              className={cn(
+                glassButton,
+                "top-1/2 right-4 hidden -translate-y-1/2 sm:flex"
+              )}
+              onClick={() => go(1)}
+            >
+              <ChevronRight className="size-5" aria-hidden />
+            </button>
+          </>
+        ) : null}
       </div>
 
       {count > 1 ? (
@@ -108,8 +178,8 @@ export function ProductGallery({ images, overlay }: ProductGalleryProps) {
                     className={cn(
                       "relative block h-16 w-12 overflow-hidden rounded-t-full bg-secondary ring-offset-2 ring-offset-background transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:h-20 sm:w-16",
                       isCurrent
-                        ? "ring-1 ring-scent"
-                        : "opacity-50 hover:opacity-100"
+                        ? "ring-1 ring-foreground"
+                        : "opacity-60 hover:opacity-100"
                     )}
                   >
                     <Image

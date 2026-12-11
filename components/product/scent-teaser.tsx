@@ -8,7 +8,7 @@ export function ScentTeaser({ tiers }: { tiers: ScentTier[] }) {
   return (
     <a
       href="#duft"
-      className="group block rounded-md border border-border bg-card p-4 transition-colors hover:border-scent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+      className="group block border-y border-border py-6 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-hidden"
     >
       <span className="flex items-center justify-between gap-4 font-mono text-xs tracking-widest uppercase">
         <span className="text-muted-foreground">Duftnoten</span>

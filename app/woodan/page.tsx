@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 // Browser-Leiste in der Hintergrundfarbe der Woodan-Duftwelt
 // (--background in .scent-woodan, app/globals.css).
-export const viewport: Viewport = { themeColor: "#100c0a" };
+export const viewport: Viewport = { themeColor: "#f1efe8" };
 
 async function getLivePurchase(handle: string): Promise<PurchaseData | null> {
   try {
@@ -64,7 +64,7 @@ export default async function WoodanPage() {
   );
 
   return (
-    <div className="dark scent-woodan min-h-screen bg-background text-foreground">
+    <div className="scent-woodan min-h-screen bg-background text-foreground">
       <AnnouncementBar />
       <SiteHeader />
       <main>

@@ -7,7 +7,7 @@ type ScentProfileProps = { intensity: string; traits: ScentTrait[] };
 
 export function ScentProfile({ intensity, traits }: ScentProfileProps) {
   return (
-    <div className="rounded-md border border-border bg-card p-6">
+    <div className="border-t border-border pt-6">
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
           Duftprofil
@@ -29,7 +29,7 @@ export function ScentProfile({ intensity, traits }: ScentProfileProps) {
                   aria-hidden
                   className={cn(
                     "h-1.5 flex-1 rounded-full",
-                    level <= trait.level ? "bg-scent" : "bg-secondary"
+                    level <= trait.level ? "bg-scent" : "bg-border"
                   )}
                 />
               ))}
