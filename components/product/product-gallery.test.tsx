@@ -33,11 +33,16 @@ describe("ProductGallery", () => {
   it("steps through images and wraps around", async () => {
     const user = userEvent.setup();
     render(<ProductGallery images={images} />);
-    expect(screen.getByText("1 / 2")).toBeInTheDocument();
+    // Kein sichtbarer Zähler, aber Screenreader hören die Position.
+    expect(screen.queryByText("1 / 2")).toBeNull();
+    expect(screen.getByText("Bild 1 von 2")).toHaveAttribute(
+      "aria-live",
+      "polite"
+    );
     await user.click(screen.getByRole("button", { name: "Nächstes Bild" }));
-    expect(screen.getByText("2 / 2")).toBeInTheDocument();
+    expect(screen.getByText("Bild 2 von 2")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Nächstes Bild" }));
-    expect(screen.getByText("1 / 2")).toBeInTheDocument();
+    expect(screen.getByText("Bild 1 von 2")).toBeInTheDocument();
   });
 
   it("jumps to an image via its thumbnail", async () => {
@@ -46,7 +51,7 @@ describe("ProductGallery", () => {
     const thumb = screen.getByRole("button", { name: "Bild 2 anzeigen" });
     await user.click(thumb);
     expect(thumb).toHaveAttribute("aria-current", "true");
-    expect(screen.getByText("2 / 2")).toBeInTheDocument();
+    expect(screen.getByText("Bild 2 von 2")).toBeInTheDocument();
   });
 
   it("hides navigation for a single image", () => {

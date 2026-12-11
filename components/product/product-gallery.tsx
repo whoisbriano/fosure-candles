@@ -189,7 +189,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
       </div>
 
       {count > 1 ? (
-        <div className="mt-4 flex items-end justify-between gap-4">
+        <div className="mt-4 flex">
           {/* Ab sm teilen sich die Vorschaubilder die Zeile (höchstens 64 px
               je Bild), am Handy behalten sie 48 px und die Reihe lässt sich
               wischen. Das Polster hält den Fokusrahmen frei vom Abschneiden.
@@ -227,14 +227,11 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
               );
             })}
           </ul>
-          <p
-            aria-live="polite"
-            className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
-          >
-            <span className="sr-only">Bild </span>
-            <span>
-              {index + 1} / {count}
-            </span>
+          {/* Sichtbar zeigen die Vorschaubilder, wo man ist. Die Pfeile
+              wechseln das Bild aber, ohne dass der Fokus wandert, deshalb
+              bekommen Screenreader die Position angesagt. */}
+          <p aria-live="polite" className="sr-only">
+            Bild {index + 1} von {count}
           </p>
         </div>
       ) : null}
