@@ -1,34 +1,34 @@
 import Image from "next/image";
 
-// Weiße Plaketten unabhängig vom Theme: die Marken-Logos sind für hellen Grund
-// gezeichnet und wären in einer dunklen Duftwelt unsichtbar.
-// Auswahl der im Shop aktiven Zahlarten, für die wir Icons haben. Im Checkout
-// stehen zusätzlich u. a. Google Pay, Maestro und Satispay zur Verfügung.
-const PAYMENT_METHODS = [
+// Dieselben Zahlarten und Icons wie im Footer des Shops (Shopify-Zahlarten-
+// Icons, 38 × 24, mit eigenem Rahmen). Ändert der Shop seine Zahlarten, hier
+// mitziehen: Die Icons stammen aus dem Footer von fosurecandles.com.
+export const PAYMENT_METHODS = [
   { file: "paypal", label: "PayPal" },
   { file: "apple-pay", label: "Apple Pay" },
+  { file: "google-pay", label: "Google Pay" },
   { file: "visa", label: "Visa" },
   { file: "mastercard", label: "Mastercard" },
+  { file: "maestro", label: "Maestro" },
   { file: "amex", label: "American Express" },
+  { file: "satispay", label: "Satispay" },
 ] as const;
 
 export function PaymentIcons() {
   return (
+    // Am Handy etwas kleiner, damit alle acht in eine Zeile passen.
     <ul
-      className="flex flex-wrap items-center gap-2"
+      className="flex flex-wrap items-center justify-center gap-1.5"
       aria-label="Zahlungsarten"
     >
       {PAYMENT_METHODS.map((method) => (
-        <li
-          key={method.file}
-          className="flex h-6 w-10 items-center justify-center rounded-sm border border-black/10 bg-white px-1"
-        >
+        <li key={method.file}>
           <Image
             src={`/images/payments/${method.file}.svg`}
             alt={method.label}
-            width={48}
-            height={32}
-            className="h-3 w-auto object-contain"
+            width={38}
+            height={24}
+            className="h-5 w-auto sm:h-6"
           />
         </li>
       ))}
