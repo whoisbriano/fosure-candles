@@ -1,60 +1,75 @@
 import type { Money } from "@/lib/format";
 import type { CartLine } from "@/lib/shopify/cart-permalink";
 import type { PurchaseData } from "@/lib/shopify/purchase-data";
+import type { ProductImage, ProductOfferPlan } from "./types";
 
 export type Offer = {
-  id: "single" | "double" | "set";
+  id: string;
   title: string;
-  detail: string;
+  size: string;
+  hint?: string;
+  image: ProductImage;
+  quantity: number;
+  // Leer, solange es den Artikel im Shop nicht gibt.
   lines: CartLine[];
+  orderable: boolean;
   total: Money;
+  perCandle: Money;
+  // Nur gesetzt, wenn das Angebot günstiger ist als dieselben Kerzen einzeln.
+  regularTotal?: Money;
+  savings?: Money;
 };
 
-export type OfferAddOn = {
-  title: string;
-  detail: string;
-  purchase: PurchaseData;
-};
+const toCents = (amount: number) => Math.round(amount * 100) / 100;
 
-// Die Auswahl in der Kaufbox. Preise werden aus den Live-Preisen berechnet,
-// es gibt bewusst keinen Set-Rabatt (den müsste Shopify im Checkout kennen).
+// Die Auswahl in der Kaufbox. Der Einzelpreis kommt live aus Shopify, die
+// Set-Preise stehen im Produkt. Ein Set kostet nie mehr als dieselben Kerzen
+// einzeln: Sinkt der Einzelpreis unter den Set-Preis, gilt der Einzelpreis.
 export function buildOffers(
   candle: PurchaseData,
-  addOn: OfferAddOn | null
+  plans: ProductOfferPlan[]
 ): Offer[] {
   const { currencyCode } = candle.price;
-  const offers: Offer[] = [
-    {
-      id: "single",
-      title: "1 Kerze",
-      detail: "Zum Kennenlernen",
-      lines: [{ variantId: candle.variantId, quantity: 1 }],
-      total: { amount: candle.price.amount, currencyCode },
-    },
-    {
-      id: "double",
-      title: "2 Kerzen",
-      detail: "Eine für dich, eine zum Verschenken",
-      lines: [{ variantId: candle.variantId, quantity: 2 }],
-      total: { amount: candle.price.amount * 2, currencyCode },
-    },
-  ];
+  const money = (amount: number): Money => ({
+    amount: toCents(amount),
+    currencyCode,
+  });
 
-  if (addOn?.purchase.availableForSale) {
-    offers.push({
-      id: "set",
-      title: addOn.title,
-      detail: addOn.detail,
-      lines: [
-        { variantId: candle.variantId, quantity: 1 },
-        { variantId: addOn.purchase.variantId, quantity: 1 },
-      ],
-      total: {
-        amount: candle.price.amount + addOn.purchase.price.amount,
-        currencyCode,
-      },
-    });
-  }
+  return plans.map((plan) => {
+    const base = {
+      id: plan.id,
+      title: plan.title,
+      size: plan.size,
+      hint: plan.hint,
+      image: plan.image,
+      quantity: plan.quantity,
+    };
 
-  return offers;
+    if (!plan.inShop) {
+      if (plan.price === undefined) {
+        throw new Error(`Angebot ohne Preis: ${plan.id}`);
+      }
+      return {
+        ...base,
+        lines: [],
+        orderable: false,
+        total: money(plan.price),
+        perCandle: money(plan.price / plan.quantity),
+      };
+    }
+
+    const regular = candle.price.amount * plan.quantity;
+    const total = Math.min(plan.price ?? regular, regular);
+    const discounted = total < regular;
+    return {
+      ...base,
+      lines: [{ variantId: candle.variantId, quantity: plan.quantity }],
+      orderable: true,
+      total: money(total),
+      perCandle: money(total / plan.quantity),
+      ...(discounted
+        ? { regularTotal: money(regular), savings: money(regular - total) }
+        : {}),
+    };
+  });
 }

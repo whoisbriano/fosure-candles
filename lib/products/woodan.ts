@@ -14,6 +14,14 @@ const keyVisual: ProductImage = {
   },
 };
 
+// Dekorative Mini-Bilder der Kaufbox; der Angebotstitel steht daneben.
+const offerImage = (name: string): ProductImage => ({
+  src: `/images/woodan/offer-${name}.jpg`,
+  alt: "",
+  width: 320,
+  height: 320,
+});
+
 export const woodan: ProductContent = {
   handle: "woodan",
   name: "Woodan",
@@ -121,16 +129,50 @@ export const woodan: ProductContent = {
     availableForSale: true,
     price: { amount: 30, currencyCode: "EUR" },
   },
-  addOn: {
-    handle: "woodan-car-fragrance",
-    title: "Kerze + Autoduft",
-    detail: "Woodan auch fürs Auto, 2 Autodüfte dabei",
-    fallbackPurchase: {
-      variantId: "gid://shopify/ProductVariant/41989953290407",
-      availableForSale: true,
-      price: { amount: 15, currencyCode: "EUR" },
+  // Mini-Bilder: KI-generiert (Nano Banana 3) aus den Shopify-Produktfotos.
+  // Die Set-Preise (55 € / 75 €) muss Shopify als Rabatt kennen, sonst
+  // berechnet der Checkout 2 × bzw. 3 × Einzelpreis.
+  offers: [
+    {
+      id: "mini",
+      title: "Mini-Kerze",
+      size: "65 g",
+      hint: "Zum Kennenlernen",
+      image: offerImage("mini"),
+      quantity: 1,
+      price: 15,
+      // Woodan gibt es im Shop bisher nicht als einzelne Mini-Kerze.
+      inShop: false,
     },
-  },
+    {
+      id: "single",
+      title: "1 Kerze",
+      size: "220 g",
+      hint: "Ca. 50 Stunden Brenndauer",
+      image: offerImage("single"),
+      quantity: 1,
+      inShop: true,
+    },
+    {
+      id: "double",
+      title: "2 Kerzen",
+      size: "je 220 g",
+      image: offerImage("double"),
+      quantity: 2,
+      price: 55,
+      inShop: true,
+    },
+    {
+      id: "triple",
+      title: "3 Kerzen",
+      size: "je 220 g",
+      image: offerImage("triple"),
+      quantity: 3,
+      price: 75,
+      inShop: true,
+    },
+  ],
+  defaultOfferId: "single",
   seo: {
     title: "Woodan Duftkerze",
     description:

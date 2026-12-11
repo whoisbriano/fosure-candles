@@ -26,12 +26,24 @@ export type ScentTier = {
 
 export type ScentTrait = { label: string; level: 1 | 2 | 3 | 4 | 5 };
 
-export type ProductAddOn = {
-  handle: string;
+// Ein Angebot in der Kaufbox, z. B. „2 Kerzen". Alle Angebote einer Seite
+// beziehen sich auf die Kerze dieser Seite.
+export type ProductOfferPlan = {
+  id: string;
   title: string;
-  detail: string;
-  // Greift, wenn Shopify nicht erreichbar oder kein Token gesetzt ist.
-  fallbackPurchase: PurchaseData;
+  size: string;
+  // Kurzer Zusatz unter dem Titel. Angebote mit Rabatt oder Gratis-Versand
+  // zeigen an dieser Stelle stattdessen diese Vorteile.
+  hint?: string;
+  image: ProductImage;
+  quantity: number;
+  // Fester Preis fürs ganze Angebot. Ohne Angabe: Menge × aktueller Einzelpreis.
+  // Shopify muss denselben Preis berechnen (Rabatt im Shop), sonst weicht der
+  // Checkout von der Seite ab.
+  price?: number;
+  // false: Diesen Artikel gibt es im Shop noch nicht. Das Angebot wird gezeigt,
+  // lässt sich aber nicht bestellen (dann ist `price` Pflicht).
+  inShop: boolean;
 };
 
 export type ProductContent = {
@@ -52,6 +64,8 @@ export type ProductContent = {
   images: ProductImage[];
   // Greift, wenn Shopify nicht erreichbar oder kein Token gesetzt ist.
   fallbackPurchase: PurchaseData;
-  addOn?: ProductAddOn;
+  offers: ProductOfferPlan[];
+  // Welches Angebot beim Laden ausgewählt ist.
+  defaultOfferId: string;
   seo: { title: string; description: string; image: ProductImage };
 };

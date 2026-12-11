@@ -45,23 +45,9 @@ async function getLivePurchase(handle: string): Promise<PurchaseData | null> {
 }
 
 export default async function WoodanPage() {
-  const addOn = woodan.addOn;
-  const [liveCandle, liveAddOn] = await Promise.all([
-    getLivePurchase(woodan.handle),
-    addOn ? getLivePurchase(addOn.handle) : null,
-  ]);
-
-  const candle = liveCandle ?? woodan.fallbackPurchase;
-  const offers = buildOffers(
-    candle,
-    addOn
-      ? {
-          title: addOn.title,
-          detail: addOn.detail,
-          purchase: liveAddOn ?? addOn.fallbackPurchase,
-        }
-      : null
-  );
+  const candle =
+    (await getLivePurchase(woodan.handle)) ?? woodan.fallbackPurchase;
+  const offers = buildOffers(candle, woodan.offers);
 
   return (
     <div className="scent-woodan min-h-screen bg-background text-foreground">

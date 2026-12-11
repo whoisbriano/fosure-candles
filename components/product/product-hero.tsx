@@ -27,27 +27,29 @@ export function ProductHero({
 }: ProductHeroProps) {
   return (
     <section aria-labelledby="product-title">
-      {/* Das Bild ist am Desktop auf max-w-lg begrenzt (640 px hoch): So
-          bleiben Bild, Duftnoten, Set-Auswahl und Bestell-Button auf einem
+      {/* Das Bild ist am Desktop auf max-w-lg begrenzt: So bleiben Bild,
+          Duftnoten, alle vier Angebote und der Bestell-Button auf einem
           Laptop-Bildschirm (ca. 770 px Höhe) ohne Scrollen sichtbar, ohne
           dass die Kaufbox gequetscht wirkt. */}
-      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-4 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-5 lg:pb-24">
+      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-4 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-5 lg:pt-2 lg:pb-24">
         <div className="lg:col-start-2 lg:row-start-1 lg:max-w-xl">
-          <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-            {product.kind}
-          </p>
+          {/* Bewertung neben der Produktart statt in einer eigenen Zeile:
+              spart am Desktop Höhe für die Kaufbox, am Handy bricht sie um. */}
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+            <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+              {product.kind}
+            </p>
+            <RatingStars
+              average={product.rating.average}
+              count={product.rating.count}
+            />
+          </div>
           <h1
             id="product-title"
             className="mt-2 font-heading text-5xl leading-none lg:text-6xl"
           >
             {product.name}
           </h1>
-          <div className="mt-3">
-            <RatingStars
-              average={product.rating.average}
-              count={product.rating.count}
-            />
-          </div>
         </div>
 
         <div className="lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
@@ -67,6 +69,7 @@ export function ProductHero({
           <div className="mt-6">
             <PurchasePanel
               offers={offers}
+              initialOfferId={product.defaultOfferId}
               availableForSale={availableForSale}
             />
           </div>
