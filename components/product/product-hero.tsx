@@ -1,4 +1,4 @@
-import { Flame, Leaf, RotateCcw, ShieldCheck } from "lucide-react";
+import { Flame, HandHeart, Leaf, RotateCcw } from "lucide-react";
 import type { Offer } from "@/lib/products/offers";
 import type { ProductContent } from "@/lib/products/types";
 import { PaymentIcons } from "./payment-icons";
@@ -12,7 +12,7 @@ const BENEFITS = [
   { icon: Flame, text: "Ca.\u00a050\u00a0Stunden Brenndauer" },
   { icon: Leaf, text: "Vegan, CMR- & phthalatfrei" },
   { icon: RotateCcw, text: "14\u00a0Tage kostenlose Rücksendung" },
-  { icon: ShieldCheck, text: "Natürliche Wachsmischung" },
+  { icon: HandHeart, text: "Handgegossen in Deutschland" },
 ] as const;
 
 type ProductHeroProps = {
