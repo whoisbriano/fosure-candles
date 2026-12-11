@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/app/globals.css";
+
+const fontHeading = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-family-heading",
+  display: "swap",
+});
 
 const fontSans = Inter({
   subsets: ["latin"],
@@ -21,11 +27,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
   ),
   title: {
-    default: "Adicts Tech Template 2026",
-    template: "%s | Adicts Tech Template",
+    default: "Fosure Candles",
+    template: "%s | Fosure Candles",
   },
   description:
-    "Claude-Code-First Repo-Template für moderne Web-Apps und Landingpages auf Vercel + Supabase + Sanity.",
+    "Landingpages für Fosure Candles, ein junges Dufthaus aus Deutschland mit handgefertigten Duftkerzen in minimalistischem Design.",
   robots: {
     index: false,
     follow: false,
@@ -48,7 +54,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${fontSans.variable} ${fontMono.variable} font-sans`}>
+      <body
+        className={`${fontHeading.variable} ${fontSans.variable} ${fontMono.variable} font-sans`}
+      >
         {children}
         <Analytics />
         <SpeedInsights />

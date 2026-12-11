@@ -1,25 +1,19 @@
 ---
-status: unconfigured
+status: configured
 ---
 
 # Brand
 
-> Wird vom `/setup`-Wizard gefüllt. Nicht manuell editieren vor dem Wizard-Lauf.
-
 ## Fonts
 
-- **Headline**: _TBD_ — Quelle: _TBD_ (google | local)
-- **Body**: _TBD_ — Quelle: _TBD_ (google | local)
-
-Bei `local`: Datei liegt in `/public/fonts/`.
+- **Headline**: Inter Tight — Quelle: google
+- **Body**: Inter — Quelle: google
 
 ## Farben
 
-- **Primary**: _TBD_ (Hex) — HSL: _TBD_
-- **Secondary**: _TBD_ (Hex) — HSL: _TBD_
-
-HSL-Werte werden in `app/globals.css` als CSS-Variablen eingetragen (shadcn-Konvention).
+- **Primary**: #0b0b0b (Hex) — HSL: 0 0% 4.3%
+- **Secondary**: #f1efe8 (Hex) — HSL: 47 24.3% 92.7%
 
 ## Theme-Default
 
-_TBD_ (light | dark)
+light

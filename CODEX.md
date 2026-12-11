@@ -14,12 +14,11 @@ Beim Start einer neuen Session:
 
 ## Projekt-Identität
 
-> **TODO beim Template-Fork**: diesen Block durch echte Projekt-Infos ersetzen.
-
-- **Projekt**: _<Name>_
-- **Zweck**: _<Was baust du?>_
-- **Zielgruppe**: _<Wer nutzt es?>_
-- **Status**: _<Prototyp | Beta | Production>_
+- **Projekt**: Fosure Candles
+- **Domain**: lp.fosurecandles.com
+- **Scope**: landingpage
+- **Beschreibung**: Landingpages für Fosure Candles, ein junges Dufthaus aus Deutschland mit handgefertigten Duftkerzen in minimalistischem Design. Sie leiten Traffic in den Shopify-Shop (fosurecandles.com). Außerdem entstehen hier Produktbilder und die Marketing-Strategie. Zielgruppe: noch offen.
+- **Status**: Prototyp
 
 ## Die `.codex/`-Struktur (Kurzindex)
 
