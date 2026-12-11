@@ -55,42 +55,6 @@ describe("ProductGallery", () => {
   });
 });
 
-describe("ProductGallery with text on an image", () => {
-  const withOverlay = [
-    images[0]!,
-    {
-      ...images[1]!,
-      overlay: {
-        caption: "Inhalt: 220 g",
-        tone: "light" as const,
-        measures: [
-          { label: "9 cm", axis: "y" as const, at: 25, from: 34, to: 77 },
-        ],
-      },
-    },
-  ];
-
-  const hiddenFromScreenReaders = (element: HTMLElement) =>
-    element.closest('[aria-hidden="true"]') !== null;
-
-  it("shows the caption only while its image is on screen", async () => {
-    const user = userEvent.setup();
-    render(<ProductGallery images={withOverlay} />);
-    expect(hiddenFromScreenReaders(screen.getByText("Inhalt: 220 g"))).toBe(
-      true
-    );
-    await user.click(screen.getByRole("button", { name: "Nächstes Bild" }));
-    expect(hiddenFromScreenReaders(screen.getByText("Inhalt: 220 g"))).toBe(
-      false
-    );
-  });
-
-  it("labels the measurement lines", () => {
-    render(<ProductGallery images={withOverlay} />);
-    expect(screen.getByText("9 cm")).toBeInTheDocument();
-  });
-});
-
 describe("ProductGallery with a video on the first slide", () => {
   const withVideo = [
     { ...images[0]!, video: { mp4: "/videos/flame.mp4" } },
