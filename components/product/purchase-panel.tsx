@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatPrice, formatPriceShort } from "@/lib/format";
 import type { Offer } from "@/lib/products/offers";
@@ -10,6 +9,10 @@ import { getFreeShippingProgress } from "@/lib/shipping";
 import { cn } from "@/lib/utils";
 import { buildCartPermalink } from "@/lib/shopify/cart-permalink";
 import { DeliveryEstimate } from "./delivery-estimate";
+
+// Rabatt und Gratis-Versand sehen gleich aus: beides ist ein Vorteil des Sets.
+const BENEFIT_TAG =
+  "rounded-sm bg-cta px-2 py-0.5 text-xs font-semibold text-cta-foreground";
 
 type PurchasePanelProps = {
   offers: Offer[];
@@ -105,9 +108,9 @@ export function PurchasePanel({
                       </span>
                     ) : null}
                   </span>
-                  <span className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm @lg:col-span-1">
+                  <span className="col-span-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm @lg:col-span-1">
                     {offer.savings ? (
-                      <span className="rounded-sm bg-cta px-2 py-0.5 text-xs font-semibold text-cta-foreground">
+                      <span className={BENEFIT_TAG}>
                         {formatPriceShort(offer.savings)} Rabatt
                         {/* Unter 1 % lieber gar keine Prozentangabe als "0 %". */}
                         {offer.savingsPercent
@@ -116,14 +119,7 @@ export function PurchasePanel({
                       </span>
                     ) : null}
                     {freeShipping ? (
-                      <span className="flex items-center gap-1">
-                        {/* Auf sehr schmalen Handys fehlt der Platz fürs Icon. */}
-                        <Truck
-                          className="hidden size-4 shrink-0 @xs:block"
-                          aria-hidden
-                        />
-                        Gratis-Versand
-                      </span>
+                      <span className={BENEFIT_TAG}>Gratis-Versand</span>
                     ) : null}
                     {offer.orderable ? null : (
                       <span className="rounded-sm px-2 py-0.5 text-xs font-medium ring-1 ring-input ring-inset">
