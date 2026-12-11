@@ -21,6 +21,12 @@ export const env = createEnv({
     SENTRY_AUTH_TOKEN: z.string().min(1).optional(),
     SENTRY_ORG: z.string().min(1).optional(),
     SENTRY_PROJECT: z.string().min(1).optional(),
+
+    // Nur für `next dev`: Hosts (kommagetrennt), über die der Dev-Server
+    // zusätzlich zu localhost erreichbar ist, z. B. eine geteilte Vorschau.
+    // Ohne Freigabe liefert Next dort kein JavaScript aus und die Seite
+    // bleibt ohne Interaktion.
+    DEV_ALLOWED_ORIGINS: z.string().min(1).optional(),
   },
 
   client: {
@@ -62,6 +68,7 @@ export const env = createEnv({
     SENTRY_AUTH_TOKEN: process.env.SENTRY_AUTH_TOKEN,
     SENTRY_ORG: process.env.SENTRY_ORG,
     SENTRY_PROJECT: process.env.SENTRY_PROJECT,
+    DEV_ALLOWED_ORIGINS: process.env.DEV_ALLOWED_ORIGINS,
 
     NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
     NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,

@@ -6,8 +6,14 @@ import {
   securityHeaders,
 } from "./lib/security/headers";
 
+const allowedDevOrigins = (env.DEV_ALLOWED_ORIGINS ?? "")
+  .split(",")
+  .map((host) => host.trim())
+  .filter(Boolean);
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  allowedDevOrigins,
   poweredByHeader: false,
   async headers() {
     return [
