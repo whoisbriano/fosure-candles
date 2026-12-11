@@ -17,6 +17,16 @@ const PRESS = [
     height: 85,
     size: "h-5",
   },
+  // Aus den Shop-Logos (JPG auf Weiß) freigestellt
+  { file: "mbcy", name: "MBCY", width: 560, height: 130, size: "h-5" },
+  {
+    file: "very-special",
+    name: "Very Special",
+    width: 400,
+    height: 302,
+    size: "h-10",
+  },
+  { file: "solebox", name: "solebox", width: 560, height: 130, size: "h-5" },
 ] as const;
 
 export function PressStrip() {
@@ -26,7 +36,7 @@ export function PressStrip() {
         <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
           Bekannt aus
         </p>
-        <ul className="flex items-center gap-8 sm:gap-12">
+        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-12">
           {PRESS.map((entry) => (
             <li key={entry.file}>
               <Image
