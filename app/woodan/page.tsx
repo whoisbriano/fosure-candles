@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { AnnouncementBar } from "@/components/product/announcement-bar";
 import { PressStrip } from "@/components/product/press-strip";
 import { ProductHero } from "@/components/product/product-hero";
 import { ScentPyramid } from "@/components/product/scent-pyramid";
@@ -51,7 +50,6 @@ export default async function WoodanPage() {
 
   return (
     <div className="scent-woodan min-h-screen bg-background text-foreground">
-      <AnnouncementBar />
       <SiteHeader />
       <main>
         <ProductHero
