@@ -12,6 +12,9 @@ const keyVisual: ProductImage = {
     mp4: "/videos/woodan/woodan-flame.mp4",
     webm: "/videos/woodan/woodan-flame.webm",
   },
+  // Über der Kerze ist viel dunkler Hintergrund (Brian: "bisschen viel
+  // nichts"), deshalb in der Galerie enger zugeschnitten.
+  framing: "close",
 };
 
 // Dekorative Mini-Bilder der Kaufbox; der Angebotstitel steht daneben.

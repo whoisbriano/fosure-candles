@@ -10,6 +10,9 @@ export type ProductImage = {
   // Stummer Loop, der über dem Bild läuft (z. B. eine flackernde Flamme). Das
   // Bild bleibt Poster und Fallback und muss denselben Ausschnitt zeigen.
   video?: ProductVideo;
+  // "close": in der Galerie enger zuschneiden (Zoom von unten), wenn über
+  // dem Motiv zu viel leere Fläche steht. Vorschaubild bleibt unbeschnitten.
+  framing?: "close";
 };
 
 export type ProductFact = { label: string; value: string };

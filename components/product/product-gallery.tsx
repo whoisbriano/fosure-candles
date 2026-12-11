@@ -15,9 +15,16 @@ const SWIPE_THRESHOLD_PX = 50;
 const glassButton =
   "absolute size-11 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white backdrop-blur-md transition-colors hover:bg-black/70 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:outline-hidden";
 
-type GalleryVideoProps = { video: ProductVideo; active: boolean };
+// Zoom von der Unterkante aus: Oben fällt leere Fläche weg, der Tisch bleibt.
+const FRAMING_CLASS = { close: "origin-bottom scale-125" } as const;
 
-function GalleryVideo({ video, active }: GalleryVideoProps) {
+type GalleryVideoProps = {
+  video: ProductVideo;
+  active: boolean;
+  className?: string;
+};
+
+function GalleryVideo({ video, active, className }: GalleryVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   // null = der Besucher hat nichts gewählt, dann gilt seine Systemeinstellung.
@@ -55,7 +62,8 @@ function GalleryVideo({ video, active }: GalleryVideoProps) {
         onPlaying={() => setHasFrame(true)}
         className={cn(
           "absolute inset-0 size-full object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
-          active && hasFrame ? "opacity-100" : "opacity-0"
+          active && hasFrame ? "opacity-100" : "opacity-0",
+          className
         )}
       >
         {video.webm ? <source src={video.webm} type="video/webm" /> : null}
@@ -130,7 +138,8 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
               aria-hidden={imageIndex !== index}
               className={cn(
                 "object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
-                imageIndex === index ? "opacity-100" : "opacity-0"
+                imageIndex === index ? "opacity-100" : "opacity-0",
+                image.framing && FRAMING_CLASS[image.framing]
               )}
             />
           ))}
@@ -141,6 +150,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                 key={image.src}
                 video={image.video}
                 active={imageIndex === index}
+                className={image.framing && FRAMING_CLASS[image.framing]}
               />
             ) : null
           )}
