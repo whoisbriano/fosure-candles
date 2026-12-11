@@ -32,7 +32,7 @@ export function ProductHero({
           Duftnoten, alle vier Angebote und der Bestell-Button auf einem
           Laptop-Bildschirm (ca. 770 px Höhe) ohne Scrollen sichtbar, ohne
           dass die Kaufbox gequetscht wirkt. */}
-      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-6 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:pb-24">
+      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-6 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-2 lg:pb-24">
         <div className="lg:col-start-2 lg:row-start-1 lg:max-w-xl">
           {/* Bewertung rechts neben dem Namen statt in eigener Zeile: Die
               gesparte Höhe geht in die Abstände zwischen den Blöcken. Am Handy
@@ -56,14 +56,14 @@ export function ProductHero({
         </div>
 
         <div className="lg:col-start-2 lg:row-start-2 lg:max-w-xl">
-          <p className="font-heading text-2xl leading-tight">{product.claim}</p>
+          <p className="font-heading text-xl leading-tight">{product.claim}</p>
           <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">
             {product.story}
           </p>
 
-          {/* Drei Gruppen mit klaren Abständen: Name, Duft (Claim, Text,
-              Noten) und Kauf. Innerhalb einer Gruppe 12–16 px, dazwischen
-              24–32 px. */}
+          {/* Drei Gruppen mit klaren Abständen: Name mit Claim als Untertitel,
+              Duft (Text, Noten) und Kauf. Innerhalb einer Gruppe 8–16 px,
+              dazwischen 24–32 px. */}
           <div className="mt-4">
             <ScentNotes tiers={product.scent.tiers} />
           </div>
