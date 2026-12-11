@@ -14,8 +14,13 @@ export type ProductImage = {
 
 export type ProductFact = { label: string; value: string };
 
+// Symbol für die Kurzfassung der Duftpyramide in der Kaufbox. Als Name statt
+// als Icon-Komponente, damit die Produktdaten frei von UI-Code bleiben.
+export type ScentIcon = "citrus" | "flower" | "wood";
+
 export type ScentTier = {
   id: "kopf" | "herz" | "basis";
+  icon: ScentIcon;
   label: string;
   role: string;
   title: string;
@@ -55,8 +60,6 @@ export type ProductContent = {
   scent: {
     headline: string;
     intro: string;
-    // Die prägenden Noten für die Kurzzeile in der Kaufbox.
-    keyNotes: string[];
     tiers: ScentTier[];
     intensity: string;
     traits: ScentTrait[];

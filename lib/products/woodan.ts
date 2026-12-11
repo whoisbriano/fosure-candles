@@ -37,10 +37,10 @@ export const woodan: ProductContent = {
     headline: "So riecht Woodan.",
     intro:
       "Ein Duft in drei Akten: Er beginnt hell und frisch, wird warm und würzig und bleibt als weicher Rauch im Raum.",
-    keyNotes: ["Tabak", "Cognac", "Eichenholz", "Weihrauch"],
     tiers: [
       {
         id: "kopf",
+        icon: "citrus",
         label: "Kopfnote",
         role: "Der erste Eindruck",
         title: "Zitrus & Cognac",
@@ -56,6 +56,7 @@ export const woodan: ProductContent = {
       },
       {
         id: "herz",
+        icon: "flower",
         label: "Herznote",
         role: "Der Charakter",
         title: "Blüten & Gewürz",
@@ -71,6 +72,7 @@ export const woodan: ProductContent = {
       },
       {
         id: "basis",
+        icon: "wood",
         label: "Basisnote",
         role: "Was im Raum bleibt",
         title: "Rauch & Holz",

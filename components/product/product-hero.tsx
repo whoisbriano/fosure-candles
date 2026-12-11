@@ -65,7 +65,7 @@ export function ProductHero({
               Noten) und Kauf. Innerhalb einer Gruppe 12–16 px, dazwischen
               24–32 px. */}
           <div className="mt-4">
-            <ScentNotes notes={product.scent.keyNotes} />
+            <ScentNotes tiers={product.scent.tiers} />
           </div>
 
           <div className="mt-8">
