@@ -1,0 +1,22 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "bradlc.vscode-tailwindcss",
+    "ms-playwright.playwright",
+    "vitest.explorer",
+    "yoavbls.pretty-ts-errors",
+    "streetsidesoftware.code-spell-checker",
+    "supabase.vscode-supabase-extension",
+    "sanity-io.vscode-sanity",
+    "github.vscode-github-actions",
+    "eamodio.gitlens",
+    "wayou.vscode-todo-highlight",
+    "usernamehw.errorlens"
+  ],
+  "unwantedRecommendations": [
+    "hookyqr.beautify",
+    "esbenp.prettier-vscode-typescript",
+    "ms-vscode.vscode-typescript-tslint-plugin"
+  ]
+}

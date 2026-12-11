@@ -1,0 +1,103 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 10
+    versioning-strategy: "increase-if-necessary"
+    ignore:
+      # @types/node muss zur Node-Major-Version passen (.nvmrc / engines).
+      # Majors nur zusammen mit einem bewussten Node-Upgrade anheben.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    # Supply-Chain-Schutz: frisch veröffentlichte Versionen erst nach einer
+    # Wartezeit vorschlagen (kompromittierte Releases werden meist binnen
+    # Stunden/Tagen zurückgezogen). Security-Updates sind davon ausgenommen.
+    cooldown:
+      default-days: 3
+      semver-major-days: 7
+    commit-message:
+      prefix: "chore(deps)"
+      include: "scope"
+    labels:
+      - "dependencies"
+    groups:
+      # Reihenfolge zählt: ein Paket landet in der ERSTEN passenden Gruppe.
+      next-react:
+        patterns:
+          - "next"
+          - "@next/*"
+          - "eslint-config-next"
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+      sanity:
+        patterns:
+          - "sanity"
+          - "@sanity/*"
+          - "next-sanity"
+      supabase:
+        patterns:
+          - "@supabase/*"
+          - "supabase"
+      ai-sdk:
+        patterns:
+          - "ai"
+          - "@ai-sdk/*"
+      testing:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+          - "@testing-library/*"
+          - "@playwright/*"
+          - "playwright"
+          - "jsdom"
+          - "vite"
+          - "@vitejs/*"
+      linting:
+        patterns:
+          - "eslint*"
+          - "@eslint/*"
+          - "prettier*"
+          - "lint-staged"
+          - "@commitlint/*"
+          - "commitlint"
+          - "husky"
+      tailwind:
+        patterns:
+          - "tailwindcss*"
+          - "@tailwindcss/*"
+          - "postcss"
+          - "autoprefixer"
+      # Auffangbecken: alle übrigen Minor-/Patch-Updates gesammelt in einem PR,
+      # damit Einzel-PRs das open-pull-requests-limit nicht verstopfen.
+      # Majors außerhalb der Gruppen kommen bewusst einzeln (Review nötig).
+      misc-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    cooldown:
+      default-days: 3
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "ci"
+      - "dependencies"

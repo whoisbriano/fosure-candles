@@ -1,0 +1,38 @@
+# pnpm ≥ 11 liest Einstellungen nur noch hier (.npmrc nur für Registry/Auth).
+# Details und Begründungen: .claude/techstack/pnpm.md
+
+# Install-Skripte von Dependencies laufen nur mit expliziter Freigabe.
+# Neues Paket mit Build-Skript → `pnpm approve <paket>` (oder `!<paket>` zum Ablehnen).
+allowBuilds:
+  esbuild: true
+
+# Pakete dürfen keine Agent-Skills in .claude/skills verlinken —
+# das Template kuratiert seine Skills selbst.
+permissions:
+  ai:
+    skills: false
+
+# Supply-Chain-Schutz: pnpm installiert neue Versionen erst nach 24 h
+# (Default `minimumReleaseAge: 1440`). Für dringende Security-Patches die
+# exakte Version freigeben und nach 24 h wieder entfernen, z. B.:
+# minimumReleaseAgeExclude:
+#   - "next@16.5.2"
+
+# Security-Overrides für transitive Dependencies, die ihre Eltern-Pakete
+# (Sanity-CLI, ESLint, Tailwind Typography) noch nicht selbst anheben.
+# Jede Zeile wieder entfernen, sobald `pnpm why <paket>` ohne sie nur noch
+# gepatchte Versionen zeigt. Details: .claude/techstack/pnpm.md
+overrides:
+  # Gleiche Major-Version → greift für jede verwundbare Version im Baum
+  "js-yaml@>=3.0.0 <3.15.2": "^3.15.2"
+  "smol-toml@>=1.0.0 <1.9.0": "^1.9.0"
+  "ws@>=8.0.0 <8.23.0": "^8.23.0"
+  "postcss-selector-parser@>=6.0.0 <6.1.5": "^6.1.5"
+  "prismjs@>=1.0.0 <1.30.0": "^1.30.0"
+  # Major-Sprung → nur für das eine betroffene Eltern-Paket.
+  # tar 8 und minimatch 11 nutzen Sanity-CLI bzw. ESLint bereits selbst;
+  # eslint-plugin-react-hooks erlaubt laut package.json zod ^3.25 || ^4.
+  "skills>tar": "^8.0.2"
+  "@oclif/core>minimatch": "^11.0.8"
+  "eslint-plugin-react-hooks>zod": "^4.6.6"
+  "zod-validation-error>zod": "^4.6.6"
