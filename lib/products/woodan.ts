@@ -105,9 +105,30 @@ export const woodan: ProductContent = {
   rating: { average: 5, count: 3 },
   // Nur Motive im Stil des Hauptbilds: dunkel, Kerzenlicht, Holz und
   // Duftzutaten, ohne Text im Bild. Lieber wenige Bilder als beliebige
-  // (Brian, 11.12.2026). Alle KI-generiert (Nano Banana 3), siehe oben.
+  // (Brian, 11.12.2026). Nach dem Hauptbild erzählen Kopf-, Herz- und
+  // Basisnote den Duft, jeweils mit der Kerze im Hintergrund (Brians Idee vom
+  // 12.12.2026, angelehnt an die Bilder der Duftpyramide, aber neu
+  // komponiert). Alle KI-generiert (Nano Banana 3), siehe oben.
   images: [
     keyVisual,
+    {
+      src: "/images/woodan/woodan-note-kopf.jpg",
+      alt: "Glas Cognac mit Zitronenzeste, halbierte Zitrone, Limettenspalten und frische Minze auf dunklem Holz, dahinter die brennende Woodan Duftkerze",
+      width: 1600,
+      height: 2001,
+    },
+    {
+      src: "/images/woodan/woodan-note-herz.jpg",
+      alt: "Messingschale mit Nelken, Jasminblüten, Iriswurzel und ein Bündel Vetiver auf dunklem Holz, dahinter die brennende Woodan Duftkerze",
+      width: 1600,
+      height: 2001,
+    },
+    {
+      src: "/images/woodan/woodan-note-basis.jpg",
+      alt: "Glimmendes Weihrauchharz in einer Messingschale, gerollte Tabakblätter und ein Eichenscheit auf dunklem Holz, dahinter die brennende Woodan Duftkerze",
+      width: 1600,
+      height: 2001,
+    },
     {
       src: "/images/woodan/woodan-lifestyle.jpg",
       alt: "Brennende Woodan Duftkerze auf einem Beistelltisch neben einem Ledersessel, daneben ein Buch und ein Glas Cognac",
