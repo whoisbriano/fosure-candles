@@ -1,20 +1,103 @@
-import type { ProductContent } from "./types";
+import type { ProductContent, ProductImage } from "./types";
+
+// Stimmungs- und Duftnoten-Motive sind KI-generiert (Nano Banana 3) auf Basis
+// der Original-Produktfotos. Die beiden Shopify-Fotos bleiben als Referenz drin.
+const keyVisual: ProductImage = {
+  src: "/images/woodan/woodan-hero.jpg",
+  alt: "Brennende Woodan Duftkerze auf dunklem Holz, umgeben von Tabakblättern, einem Glas Cognac, Nelken und Weihrauch",
+  width: 1600,
+  height: 2001,
+};
 
 export const woodan: ProductContent = {
   handle: "woodan",
   name: "Woodan",
-  eyebrow: "Duftkerze · 220 g",
+  kind: "Duftkerze · 220 g",
   claim: "Aromatisch. Kräftig. Rauchig.",
-  description:
-    "Süßer Tabak trifft auf edle Gewürze und einen Hauch von Cognac. Für Abende, die ein bisschen länger dauern dürfen.",
-  scentNotes: [
-    { label: "Kopf", notes: "Zitrone, Limette, Minze, Cognac" },
-    { label: "Herz", notes: "Jasmin, Irisholz, Nelke, Vetiver" },
-    { label: "Basis", notes: "Eiche, Weihrauch, Tabak, Moschus" },
+  story:
+    "Süßer Tabak trifft auf edle Gewürze und einen Hauch Cognac. Woodan riecht nach Ledersessel, Kaminholz und dem letzten Glas des Abends.",
+  facts: [
+    { label: "Brenndauer", value: "ca. 50 Std." },
+    { label: "Inhalt", value: "220 g" },
+    { label: "Herkunft", value: "Deutschland" },
   ],
+  scent: {
+    headline: "So riecht Woodan.",
+    intro:
+      "Ein Duft in drei Akten: Er beginnt hell und frisch, wird warm und würzig und bleibt als weicher Rauch im Raum.",
+    tiers: [
+      {
+        id: "kopf",
+        label: "Kopfnote",
+        role: "Der erste Eindruck",
+        title: "Zitrus & Cognac",
+        notes: ["Zitrone", "Limette", "Minze", "Cognac"],
+        description:
+          "Ein heller, frischer Auftakt, abgerundet mit einem Schuss Cognac.",
+        image: {
+          src: "/images/woodan/duft-kopf.jpg",
+          alt: "Halbierte Zitrone, Limettenspalten, frische Minze und ein Glas Cognac auf dunklem Holz",
+          width: 1200,
+          height: 1500,
+        },
+      },
+      {
+        id: "herz",
+        label: "Herznote",
+        role: "Der Charakter",
+        title: "Blüten & Gewürz",
+        notes: ["Jasmin", "Irisholz", "Nelke", "Vetiver"],
+        description:
+          "Jetzt wird es warm und würzig: Nelke und Vetiver treffen auf Jasmin.",
+        image: {
+          src: "/images/woodan/duft-herz.jpg",
+          alt: "Jasminblüten, Iriswurzel, Nelken auf einem Messinglöffel und ein Bündel Vetiver auf dunklem Holz",
+          width: 1200,
+          height: 1500,
+        },
+      },
+      {
+        id: "basis",
+        label: "Basisnote",
+        role: "Was im Raum bleibt",
+        title: "Rauch & Holz",
+        notes: ["Eiche", "Weihrauch", "Tabak", "Moschus"],
+        description:
+          "Süßer Tabak, Eichenholz und Weihrauch, weich gebettet auf Moschus.",
+        image: {
+          src: "/images/woodan/duft-basis.jpg",
+          alt: "Eichenholzscheit, glimmender Weihrauch in einer Messingschale und Tabakblätter auf dunklem Holz",
+          width: 1200,
+          height: 1500,
+        },
+      },
+    ],
+    // Einschätzung aus Duftnoten und Beschreibung, noch von Fosure zu bestätigen.
+    intensity: "Kräftig",
+    traits: [
+      { label: "Holzig", level: 5 },
+      { label: "Rauchig", level: 4 },
+      { label: "Würzig", level: 4 },
+      { label: "Süß", level: 3 },
+      { label: "Frisch", level: 2 },
+    ],
+  },
   // Stand Junip (Shopify-Metafeld junip.rating_*), 11.12.2026
   rating: { average: 5, count: 3 },
   images: [
+    keyVisual,
+    {
+      src: "/images/woodan/woodan-lifestyle.jpg",
+      alt: "Brennende Woodan Duftkerze auf einem Beistelltisch neben einem Ledersessel, daneben ein Buch und ein Glas Cognac",
+      width: 1600,
+      height: 2001,
+    },
+    {
+      src: "/images/woodan/woodan-macro.jpg",
+      alt: "Nahaufnahme der Flamme und des geschmolzenen Wachses der Woodan Duftkerze",
+      width: 1600,
+      height: 2001,
+    },
     {
       src: "https://cdn.shopify.com/s/files/1/0473/2616/7207/files/Fosure_Candles_Woodan_Duftkerze_Produktfoto.jpg?v=1748281840",
       alt: "Woodan Duftkerze im Klarglas mit weißem Bogen-Etikett",
@@ -33,9 +116,20 @@ export const woodan: ProductContent = {
     availableForSale: true,
     price: { amount: 30, currencyCode: "EUR" },
   },
+  addOn: {
+    handle: "woodan-car-fragrance",
+    title: "Kerze + Autoduft",
+    detail: "Woodan auch fürs Auto, 2 Autodüfte dabei",
+    fallbackPurchase: {
+      variantId: "gid://shopify/ProductVariant/41989953290407",
+      availableForSale: true,
+      price: { amount: 15, currencyCode: "EUR" },
+    },
+  },
   seo: {
     title: "Woodan Duftkerze",
     description:
       "Duftkerze mit Tabak, Cognac & Eichenholz. Handgegossen in Deutschland, vegan, CMR- & phthalatfrei, ca. 50 Stunden Brenndauer.",
+    image: keyVisual,
   },
 };

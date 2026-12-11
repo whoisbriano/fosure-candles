@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/app/globals.css";
 
-const fontHeading = Inter_Tight({
+// Serife wie auf dem Kerzen-Etikett ("Fragrance: Woodan").
+const fontHeading = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-family-heading",
   display: "swap",
 });

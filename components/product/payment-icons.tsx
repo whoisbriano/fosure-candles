@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+// Weiße Plaketten unabhängig vom Theme: die Marken-Logos sind für hellen Grund
+// gezeichnet und wären in einer dunklen Duftwelt unsichtbar.
 // Auswahl der im Shop aktiven Zahlarten, für die wir Icons haben. Im Checkout
 // stehen zusätzlich u. a. Google Pay, Maestro und Satispay zur Verfügung.
 const PAYMENT_METHODS = [
@@ -19,7 +21,7 @@ export function PaymentIcons() {
       {PAYMENT_METHODS.map((method) => (
         <li
           key={method.file}
-          className="flex h-6 w-10 items-center justify-center rounded-sm border border-border bg-background px-1"
+          className="flex h-6 w-10 items-center justify-center rounded-sm border border-black/10 bg-white px-1"
         >
           <Image
             src={`/images/payments/${method.file}.svg`}

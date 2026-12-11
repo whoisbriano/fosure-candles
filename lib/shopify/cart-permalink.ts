@@ -5,18 +5,24 @@ const VARIANT_GID_PREFIX = "gid://shopify/ProductVariant/";
 
 export const MAX_QUANTITY = 10;
 
-export function buildCartPermalink(
-  variantGid: string,
-  quantity: number
-): string {
-  const variantId = variantGid.startsWith(VARIANT_GID_PREFIX)
-    ? variantGid.slice(VARIANT_GID_PREFIX.length)
+export type CartLine = { variantId: string; quantity: number };
+
+function toPermalinkSegment({ variantId, quantity }: CartLine): string {
+  const id = variantId.startsWith(VARIANT_GID_PREFIX)
+    ? variantId.slice(VARIANT_GID_PREFIX.length)
     : "";
-  if (!/^\d+$/.test(variantId)) {
-    throw new Error(`Keine gültige Varianten-ID: ${variantGid}`);
+  if (!/^\d+$/.test(id)) {
+    throw new Error(`Keine gültige Varianten-ID: ${variantId}`);
   }
   if (!Number.isInteger(quantity) || quantity < 1 || quantity > MAX_QUANTITY) {
     throw new Error(`Ungültige Menge: ${quantity}`);
   }
-  return `${SHOP_ORIGIN}/cart/${variantId}:${quantity}`;
+  return `${id}:${quantity}`;
+}
+
+export function buildCartPermalink(lines: CartLine[]): string {
+  if (lines.length === 0) {
+    throw new Error("Warenkorb ohne Positionen");
+  }
+  return `${SHOP_ORIGIN}/cart/${lines.map(toPermalinkSegment).join(",")}`;
 }

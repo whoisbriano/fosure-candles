@@ -9,7 +9,7 @@ const formatRating = (value: number) =>
   }).format(value);
 
 export function RatingStars({ average, count }: RatingStarsProps) {
-  const label = `Bewertet mit ${formatRating(average)} von 5 Sternen bei ${count} ${count === 1 ? "Bewertung" : "Bewertungen"}`;
+  const reviews = `${count} ${count === 1 ? "Bewertung" : "Bewertungen"}`;
   return (
     <p className="flex items-center gap-2 text-sm">
       <span className="flex gap-0.5" aria-hidden>
@@ -18,19 +18,18 @@ export function RatingStars({ average, count }: RatingStarsProps) {
             key={index}
             className={
               index < Math.round(average)
-                ? "size-4 fill-foreground text-foreground"
+                ? "size-4 fill-scent text-scent"
                 : "size-4 text-border"
             }
           />
         ))}
       </span>
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">
+        Bewertet mit {formatRating(average)} von 5 Sternen bei {reviews}
+      </span>
       <span aria-hidden>
         <span className="font-medium">{formatRating(average)}</span>
-        <span className="text-muted-foreground">
-          {" "}
-          · {count} {count === 1 ? "Bewertung" : "Bewertungen"}
-        </span>
+        <span className="text-muted-foreground"> · {reviews}</span>
       </span>
     </p>
   );

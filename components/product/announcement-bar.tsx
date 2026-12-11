@@ -6,8 +6,8 @@ const MESSAGES = [
 
 export function AnnouncementBar() {
   return (
-    <div className="bg-foreground text-background">
-      <ul className="container mx-auto flex max-w-7xl items-center justify-center gap-8 py-2.5 font-mono text-xs tracking-widest uppercase">
+    <div className="bg-primary text-primary-foreground">
+      <ul className="container mx-auto flex max-w-7xl items-center justify-center gap-8 py-2 font-mono text-xs tracking-widest uppercase">
         {MESSAGES.map((message, index) => (
           <li
             key={message}

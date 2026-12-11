@@ -55,6 +55,8 @@
   --color-warning: hsl(var(--warning));
   --color-warning-foreground: hsl(var(--warning-foreground));
 
+  --color-scent: hsl(var(--scent));
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -68,6 +70,7 @@
 @theme {
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-flame-glow: flame-glow 5s ease-in-out infinite;
 
   @keyframes accordion-down {
     from {
@@ -83,6 +86,18 @@
     }
     to {
       height: 0;
+    }
+  }
+  @keyframes flame-glow {
+    0%,
+    100% {
+      opacity: 0.75;
+    }
+    35% {
+      opacity: 1;
+    }
+    60% {
+      opacity: 0.85;
     }
   }
 }
@@ -125,6 +140,9 @@
     /* Fokus-Ring ≥ 3:1 zum Hintergrund (WCAG 1.4.11): 5.7:1 hell, 12:1 dunkel */
     --ring: 0 0% 40%;
 
+    /* Akzentfarbe der jeweiligen Duftwelt, siehe .scent-* unten */
+    --scent: 30 45% 38%;
+
     --radius: 0.5rem;
   }
 
@@ -164,6 +182,41 @@
 
     --ring: 0 0% 83%;
   }
+
+  /*
+    Duftwelten: Jede Kerze bekommt ihre eigene Stimmung. Wird zusammen mit
+    `.dark` auf den Seiten-Wrapper gesetzt und überschreibt nur die Töne.
+    Woodan = Tabak, Cognac, Eiche: warmes Fast-Schwarz, Papier-Weiß, Cognac.
+  */
+  .scent-woodan {
+    --background: 24 22% 5%;
+    --foreground: 40 30% 93%;
+
+    --muted: 24 14% 11%;
+    --muted-foreground: 34 14% 68%;
+
+    --popover: 24 18% 8%;
+    --popover-foreground: 40 30% 93%;
+
+    --card: 24 18% 8%;
+    --card-foreground: 40 30% 93%;
+
+    --border: 28 14% 18%;
+    /* Rahmen von Bedienelementen ≥ 3:1 zum Hintergrund (WCAG 1.4.11) */
+    --input: 30 12% 42%;
+
+    --primary: 47 24.3% 92.7%;
+    --primary-foreground: 0 0% 4.3%;
+
+    --secondary: 24 14% 12%;
+    --secondary-foreground: 40 30% 93%;
+
+    --accent: 24 14% 14%;
+    --accent-foreground: 40 30% 93%;
+
+    --ring: 30 68% 58%;
+    --scent: 30 68% 58%;
+  }
 }
 
 @layer base {
@@ -179,4 +232,13 @@
       "rlig" 1,
       "calt" 1;
   }
+}
+
+/* Warmer Kerzenschein hinter Bildern, in der Akzentfarbe der Duftwelt. */
+@utility scent-glow {
+  background: radial-gradient(
+    closest-side,
+    hsl(var(--scent) / 0.28),
+    transparent
+  );
 }

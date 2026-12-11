@@ -7,18 +7,46 @@ export type ProductImage = {
   height: number;
 };
 
-export type ScentNote = { label: string; notes: string };
+export type ProductFact = { label: string; value: string };
+
+export type ScentTier = {
+  id: "kopf" | "herz" | "basis";
+  label: string;
+  role: string;
+  title: string;
+  notes: string[];
+  description: string;
+  image: ProductImage;
+};
+
+export type ScentTrait = { label: string; level: 1 | 2 | 3 | 4 | 5 };
+
+export type ProductAddOn = {
+  handle: string;
+  title: string;
+  detail: string;
+  // Greift, wenn Shopify nicht erreichbar oder kein Token gesetzt ist.
+  fallbackPurchase: PurchaseData;
+};
 
 export type ProductContent = {
   handle: string;
   name: string;
-  eyebrow: string;
+  kind: string;
   claim: string;
-  description: string;
-  scentNotes: ScentNote[];
+  story: string;
+  facts: ProductFact[];
+  scent: {
+    headline: string;
+    intro: string;
+    tiers: ScentTier[];
+    intensity: string;
+    traits: ScentTrait[];
+  };
   rating: { average: number; count: number };
   images: ProductImage[];
   // Greift, wenn Shopify nicht erreichbar oder kein Token gesetzt ist.
   fallbackPurchase: PurchaseData;
-  seo: { title: string; description: string };
+  addOn?: ProductAddOn;
+  seo: { title: string; description: string; image: ProductImage };
 };

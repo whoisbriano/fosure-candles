@@ -6,7 +6,7 @@ status: configured
 
 ## Fonts
 
-- **Headline**: Inter Tight — Quelle: google
+- **Headline**: Instrument Serif — Quelle: google
 - **Body**: Inter — Quelle: google
 
 ## Farben
