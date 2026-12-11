@@ -32,7 +32,7 @@ const PRESS = [
 export function PressStrip() {
   return (
     <div className="border-y border-border">
-      <div className="container mx-auto flex max-w-7xl flex-col items-center gap-4 py-6 sm:flex-row sm:justify-center sm:gap-12">
+      <div className="container mx-auto flex max-w-7xl flex-col items-center gap-6 py-10 sm:flex-row sm:justify-center sm:gap-12">
         <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
           Bekannt aus
         </p>

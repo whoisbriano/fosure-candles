@@ -53,7 +53,7 @@ export function PurchasePanel({
             return (
               <label
                 key={offer.id}
-                className="flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-2 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-checked:ring-1 has-checked:ring-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring @xs:gap-3 @xs:pr-4"
+                className="flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-3 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-checked:ring-1 has-checked:ring-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring @xs:gap-3 @xs:pr-4"
               >
                 <input
                   type="radio"
@@ -148,7 +148,7 @@ export function PurchasePanel({
       {/* Lieferzeit direkt über dem Button, wo die Entscheidung fällt. Beim
           nicht bestellbaren Angebot bleibt die Zeile leer statt zu
           verschwinden, sonst springt der Button. */}
-      <div className="mt-4 text-center">
+      <div className="mt-6 text-center">
         {selected.orderable ? (
           <DeliveryEstimate />
         ) : (
@@ -161,18 +161,18 @@ export function PurchasePanel({
           asChild
           variant="cta"
           size="lg"
-          className="mt-3 h-12 w-full text-base font-semibold"
+          className="mt-4 h-12 w-full text-base font-semibold"
         >
           <a href={buildCartPermalink(selected.lines)}>
             Jetzt bestellen · {formatPrice(selected.total)}
           </a>
         </Button>
       ) : (
-        <Button size="lg" className="mt-3 h-12 w-full text-base" disabled>
+        <Button size="lg" className="mt-4 h-12 w-full text-base" disabled>
           {selected.title}: bald bestellbar
         </Button>
       )}
-      <p className="mt-3 text-center text-xs text-muted-foreground">
+      <p className="mt-4 text-center text-xs text-muted-foreground">
         inkl. MwSt.
         {selected.orderable
           ? shipping.reached

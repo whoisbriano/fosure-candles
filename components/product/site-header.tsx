@@ -7,7 +7,7 @@ import Image from "next/image";
 export function SiteHeader() {
   return (
     <header className="border-b border-border">
-      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 text-xs text-muted-foreground sm:text-sm lg:grid lg:grid-cols-[1fr_auto_1fr]">
+      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 text-xs text-muted-foreground sm:text-sm lg:grid lg:h-20 lg:grid-cols-[1fr_auto_1fr]">
         <p className="hidden lg:block">Handgegossen in Deutschland</p>
         <Image
           src="/logos/fosure-wordmark.svg"

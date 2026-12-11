@@ -28,11 +28,10 @@ export function ProductHero({
 }: ProductHeroProps) {
   return (
     <section aria-labelledby="product-title">
-      {/* Das Bild ist am Desktop auf max-w-lg begrenzt: So bleiben Bild,
-          Duftnoten, alle vier Angebote und der Bestell-Button auf einem
-          Laptop-Bildschirm (ca. 770 px Höhe) ohne Scrollen sichtbar, ohne
-          dass die Kaufbox gequetscht wirkt. */}
-      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-6 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-2 lg:pb-24">
+      {/* Luft hat Vorrang vor der Bildschirmkante: Am Laptop (ca. 770 px
+          Höhe) darf der Bestell-Button unter die Kante rutschen, damit die
+          Blöcke nicht gequetscht wirken (Entscheidung vom 11.12.2026). */}
+      <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-8 pt-8 pb-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-24 lg:gap-y-2 lg:pt-16 lg:pb-32">
         <div className="lg:col-start-2 lg:row-start-1 lg:max-w-xl">
           {/* Bewertung rechts neben dem Namen statt in eigener Zeile: Die
               gesparte Höhe geht in die Abstände zwischen den Blöcken. Am Handy
@@ -51,24 +50,24 @@ export function ProductHero({
           </div>
         </div>
 
-        <div className="lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
+        <div className="lg:sticky lg:top-10 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
           <ProductGallery images={product.images} />
         </div>
 
         <div className="lg:col-start-2 lg:row-start-2 lg:max-w-xl">
           <p className="font-heading text-xl leading-tight">{product.claim}</p>
-          <p className="mt-3 max-w-prose leading-relaxed text-muted-foreground">
+          <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">
             {product.story}
           </p>
 
           {/* Drei Gruppen mit klaren Abständen: Name mit Claim als Untertitel,
-              Duft (Text, Noten) und Kauf. Innerhalb einer Gruppe 8–16 px,
-              dazwischen 24–32 px. */}
-          <div className="mt-4">
+              Duft (Text, Noten) und Kauf. Innerhalb einer Gruppe 8–20 px,
+              dazwischen 32–48 px. */}
+          <div className="mt-8">
             <ScentNotes tiers={product.scent.tiers} />
           </div>
 
-          <div className="mt-8">
+          <div className="mt-12">
             <PurchasePanel
               offers={offers}
               initialOfferId={product.defaultOfferId}
@@ -76,15 +75,15 @@ export function ProductHero({
             />
           </div>
 
-          <div className="mt-6 flex justify-center">
+          <div className="mt-8 flex justify-center">
             <PaymentIcons />
           </div>
 
           {/* Eine Reihe aus vier gleichen Feldern, sobald die Spalte breit
               genug ist (Container-Abfrage statt Bildschirmbreite: Am Tablet
               ist die Spalte schmaler als am Handy quer). */}
-          <div className="@container mt-8 border-t border-border pt-8">
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-6 text-center text-sm @lg:grid-cols-4 @lg:gap-x-0 @lg:divide-x @lg:divide-border">
+          <div className="@container mt-12 border-t border-border pt-10">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-8 text-center text-sm @lg:grid-cols-4 @lg:gap-x-0 @lg:divide-x @lg:divide-border">
               {BENEFITS.map(({ icon: Icon, text }) => (
                 <li
                   key={text}
