@@ -40,12 +40,14 @@ export function PurchasePanel({
   return (
     <div>
       <fieldset>
-        <legend className="text-sm font-medium">Wähle dein Set</legend>
+        {/* Nur für Screenreader: Die Karten erklären sich selbst, die Zeile
+            gehört der Lieferzeit über dem Button. */}
+        <legend className="sr-only">Wähle dein Set</legend>
         {/* Abstand 16 px: Die Marke „Bester Preis" sitzt auf der Oberkante
             ihrer Zeile und braucht Luft zur Zeile darüber.
             Container-Abfrage (@lg) statt Bildschirmbreite: Am Tablet ist die
             Kaufbox-Spalte schmaler als auf einem quer gehaltenen Handy. */}
-        <div className="@container mt-3 space-y-4">
+        <div className="@container space-y-4">
           {offers.map((offer) => {
             const freeShipping =
               offer.orderable &&
@@ -152,35 +154,41 @@ export function PurchasePanel({
         </div>
       </fieldset>
 
+      {/* Lieferzeit direkt über dem Button, wo die Entscheidung fällt. Beim
+          nicht bestellbaren Angebot bleibt die Zeile leer statt zu
+          verschwinden, sonst springt der Button. */}
+      <div className="mt-4 text-center">
+        {selected.orderable ? (
+          <DeliveryEstimate />
+        ) : (
+          <div aria-hidden className="h-5" />
+        )}
+      </div>
+
       {selected.orderable ? (
         <Button
           asChild
           variant="cta"
           size="lg"
-          className="mt-4 h-12 w-full text-base font-semibold"
+          className="mt-3 h-12 w-full text-base font-semibold"
         >
           <a href={buildCartPermalink(selected.lines)}>
             Jetzt bestellen · {formatPrice(selected.total)}
           </a>
         </Button>
       ) : (
-        <Button size="lg" className="mt-4 h-12 w-full text-base" disabled>
+        <Button size="lg" className="mt-3 h-12 w-full text-base" disabled>
           {selected.title}: bald bestellbar
         </Button>
       )}
-      {/* Alles, was direkt zum Kauf gehört, steht mittig unter dem Button:
-          erst die Lieferzeit, darunter klein Steuer und Versand. */}
-      <div className="mt-4 space-y-1 text-center">
-        {selected.orderable ? <DeliveryEstimate /> : null}
-        <p className="text-xs text-muted-foreground">
-          inkl. MwSt.
-          {selected.orderable
-            ? shipping.reached
-              ? " · Kostenloser Versand innerhalb Deutschlands"
-              : ` · Noch ${formatPrice({ ...selected.total, amount: shipping.remaining })} bis zum kostenlosen Versand (DE)`
-            : null}
-        </p>
-      </div>
+      <p className="mt-3 text-center text-xs text-muted-foreground">
+        inkl. MwSt.
+        {selected.orderable
+          ? shipping.reached
+            ? " · Kostenloser Versand innerhalb Deutschlands"
+            : ` · Noch ${formatPrice({ ...selected.total, amount: shipping.remaining })} bis zum kostenlosen Versand (DE)`
+          : null}
+      </p>
     </div>
   );
 }

@@ -26,10 +26,17 @@ export function DeliveryEstimate() {
       {deliveryWindow ? (
         <>
           Voraussichtlich bei dir:{" "}
-          <span className="whitespace-nowrap">{deliveryWindow}</span>
+          <span className="font-semibold whitespace-nowrap">
+            {deliveryWindow}
+          </span>
         </>
       ) : (
-        `Bei dir in ${DELIVERY_DAYS.min}–${DELIVERY_DAYS.max} Werktagen`
+        <>
+          Bei dir in{" "}
+          <span className="font-semibold whitespace-nowrap">
+            {DELIVERY_DAYS.min}–{DELIVERY_DAYS.max} Werktagen
+          </span>
+        </>
       )}
     </p>
   );

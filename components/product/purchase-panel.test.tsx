@@ -162,4 +162,12 @@ describe("PurchasePanel", () => {
     ).toBeInTheDocument();
     expect(row(/1 kerze/i).queryByText(/bald erhältlich/i)).toBeNull();
   });
+
+  it("shows the delivery time only for offers that can be ordered", async () => {
+    const user = userEvent.setup();
+    renderPanel();
+    expect(screen.getByText(/auf lager/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("radio", { name: /mini-kerze/i }));
+    expect(screen.queryByText(/auf lager/i)).toBeNull();
+  });
 });
