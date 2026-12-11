@@ -17,12 +17,12 @@ export function ScentTeaser({ tiers }: { tiers: ScentTier[] }) {
             key={tier.id}
             className="flex flex-col items-center gap-2 text-center sm:flex-row sm:text-left"
           >
-            <span className="relative block h-10 w-8 shrink-0 overflow-hidden rounded-t-full bg-secondary">
+            <span className="relative block size-10 shrink-0 overflow-hidden rounded-sm bg-secondary">
               <Image
                 src={tier.image.src}
                 alt=""
                 fill
-                sizes="32px"
+                sizes="40px"
                 className="object-cover"
               />
             </span>

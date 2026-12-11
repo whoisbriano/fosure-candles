@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import type { ProductImage, ProductVideo } from "@/lib/products/types";
+import { LabelFrame } from "./label-frame";
 
 const SWIPE_THRESHOLD_PX = 50;
 
@@ -84,7 +85,8 @@ function GalleryVideo({ video, active }: GalleryVideoProps) {
   );
 }
 
-// Der Bogen greift die Form des Fosure-Etiketts auf.
+// Bogen und Zierrahmen greifen das Fosure-Etikett auf. Nur das Hauptbild
+// trägt den Bogen, die Vorschaubilder bleiben schlicht quadratisch.
 export function ProductGallery({ images }: { images: ProductImage[] }) {
   const [index, setIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
@@ -96,77 +98,82 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
 
   return (
     <div>
-      <div
-        className="relative aspect-4/5 overflow-hidden rounded-t-full bg-secondary"
-        role="group"
-        aria-roledescription="Bildergalerie"
-        aria-label="Produktbilder"
-        onTouchStart={(event) => {
-          touchStartX.current = event.touches[0]?.clientX ?? null;
-        }}
-        onTouchEnd={(event) => {
-          const start = touchStartX.current;
-          const end = event.changedTouches[0]?.clientX;
-          touchStartX.current = null;
-          if (start === null || end === undefined || count < 2) return;
-          const delta = end - start;
-          if (Math.abs(delta) >= SWIPE_THRESHOLD_PX) go(delta < 0 ? 1 : -1);
-        }}
-      >
-        {images.map((image, imageIndex) => (
-          <Image
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            fill
-            priority={imageIndex === 0}
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            aria-hidden={imageIndex !== index}
-            className={cn(
-              "object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
-              imageIndex === index ? "opacity-100" : "opacity-0"
-            )}
-          />
-        ))}
-
-        {images.map((image, imageIndex) =>
-          image.video ? (
-            <GalleryVideo
+      {/* Seitenverhältnis und Brüche gehören zum Etikett-Rahmen, siehe
+          label-frame.tsx: Das Foto füllt genau das Fenster der inneren Linie. */}
+      <div className="relative aspect-60/71">
+        <LabelFrame className="absolute inset-0 size-full text-foreground" />
+        <div
+          className="absolute inset-x-1/15 inset-y-1/17 overflow-hidden rounded-t-label-arch bg-secondary"
+          role="group"
+          aria-roledescription="Bildergalerie"
+          aria-label="Produktbilder"
+          onTouchStart={(event) => {
+            touchStartX.current = event.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(event) => {
+            const start = touchStartX.current;
+            const end = event.changedTouches[0]?.clientX;
+            touchStartX.current = null;
+            if (start === null || end === undefined || count < 2) return;
+            const delta = end - start;
+            if (Math.abs(delta) >= SWIPE_THRESHOLD_PX) go(delta < 0 ? 1 : -1);
+          }}
+        >
+          {images.map((image, imageIndex) => (
+            <Image
               key={image.src}
-              video={image.video}
-              active={imageIndex === index}
+              src={image.src}
+              alt={image.alt}
+              fill
+              priority={imageIndex === 0}
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              aria-hidden={imageIndex !== index}
+              className={cn(
+                "object-cover transition-opacity duration-500 ease-out motion-reduce:transition-none",
+                imageIndex === index ? "opacity-100" : "opacity-0"
+              )}
             />
-          ) : null
-        )}
+          ))}
 
-        {/* Auf dem Handy wird gewischt, die Vorschaubilder bleiben als
+          {images.map((image, imageIndex) =>
+            image.video ? (
+              <GalleryVideo
+                key={image.src}
+                video={image.video}
+                active={imageIndex === index}
+              />
+            ) : null
+          )}
+
+          {/* Auf dem Handy wird gewischt, die Vorschaubilder bleiben als
             Bedienung per Tippen und Tastatur. Pfeile deshalb erst ab sm. */}
-        {count > 1 ? (
-          <>
-            <button
-              type="button"
-              aria-label="Vorheriges Bild"
-              className={cn(
-                glassButton,
-                "top-1/2 left-4 hidden -translate-y-1/2 sm:flex"
-              )}
-              onClick={() => go(-1)}
-            >
-              <ChevronLeft className="size-5" aria-hidden />
-            </button>
-            <button
-              type="button"
-              aria-label="Nächstes Bild"
-              className={cn(
-                glassButton,
-                "top-1/2 right-4 hidden -translate-y-1/2 sm:flex"
-              )}
-              onClick={() => go(1)}
-            >
-              <ChevronRight className="size-5" aria-hidden />
-            </button>
-          </>
-        ) : null}
+          {count > 1 ? (
+            <>
+              <button
+                type="button"
+                aria-label="Vorheriges Bild"
+                className={cn(
+                  glassButton,
+                  "top-1/2 left-4 hidden -translate-y-1/2 sm:flex"
+                )}
+                onClick={() => go(-1)}
+              >
+                <ChevronLeft className="size-5" aria-hidden />
+              </button>
+              <button
+                type="button"
+                aria-label="Nächstes Bild"
+                className={cn(
+                  glassButton,
+                  "top-1/2 right-4 hidden -translate-y-1/2 sm:flex"
+                )}
+                onClick={() => go(1)}
+              >
+                <ChevronRight className="size-5" aria-hidden />
+              </button>
+            </>
+          ) : null}
+        </div>
       </div>
 
       {count > 1 ? (
@@ -182,7 +189,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                     aria-current={isCurrent ? "true" : undefined}
                     onClick={() => setIndex(imageIndex)}
                     className={cn(
-                      "relative block h-16 w-12 overflow-hidden rounded-t-full bg-secondary ring-offset-2 ring-offset-background transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:h-20 sm:w-16",
+                      "relative block size-12 overflow-hidden rounded-sm bg-secondary ring-offset-2 ring-offset-background transition-opacity focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden sm:size-16",
                       isCurrent
                         ? "ring-1 ring-foreground"
                         : "opacity-60 hover:opacity-100"
@@ -202,7 +209,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
           </ul>
           <p
             aria-live="polite"
-            className="font-mono text-xs text-muted-foreground tabular-nums"
+            className="shrink-0 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums"
           >
             <span className="sr-only">Bild </span>
             <span>

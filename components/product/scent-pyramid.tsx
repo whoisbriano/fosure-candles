@@ -34,7 +34,7 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
               key={tier.id}
               className={`flex gap-6 sm:block ${STEP_OFFSET[index] ?? ""}`}
             >
-              <div className="relative aspect-4/5 w-28 shrink-0 self-start overflow-hidden rounded-t-full bg-secondary sm:w-auto">
+              <div className="relative aspect-4/5 w-28 shrink-0 self-start overflow-hidden rounded-sm bg-secondary sm:w-auto">
                 <Image
                   src={tier.image.src}
                   alt={tier.image.alt}

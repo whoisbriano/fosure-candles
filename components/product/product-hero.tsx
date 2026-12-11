@@ -1,7 +1,6 @@
 import { Flame, Leaf, RotateCcw, ShieldCheck } from "lucide-react";
 import type { Offer } from "@/lib/products/offers";
 import type { ProductContent } from "@/lib/products/types";
-import { MakerStamp } from "./maker-stamp";
 import { PaymentIcons } from "./payment-icons";
 import { ProductGallery } from "./product-gallery";
 import { PurchasePanel } from "./purchase-panel";
@@ -51,8 +50,7 @@ export function ProductHero({
           </div>
         </div>
 
-        <div className="relative lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
-          <MakerStamp className="absolute top-0 right-0 z-10 lg:-right-6" />
+        <div className="lg:sticky lg:top-6 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
           <ProductGallery images={product.images} />
         </div>
 

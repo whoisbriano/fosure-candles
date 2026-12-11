@@ -61,6 +61,9 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+  /* Bogen des Fosure-Etiketts: halbe Fensterbreite breit, 34,6 % der
+     Fensterhöhe hoch (aus der Druckvorlage gemessen, flacher als ein Halbkreis). */
+  --radius-label-arch: 50% 34.6%;
 
   /* next/font setzt --font-family-* auf <body>; Fallback, falls nicht geladen */
   --font-sans: var(--font-family-sans, ui-sans-serif), system-ui, sans-serif;
