@@ -13,6 +13,27 @@ export type ProductImage = {
   // "close": in der Galerie enger zuschneiden (Zoom von unten), wenn über
   // dem Motiv zu viel leere Fläche steht. Vorschaubild bleibt unbeschnitten.
   framing?: "close";
+  overlay?: ImageOverlay;
+};
+
+// Maßlinie über einem Foto, alle Werte in Prozent des Bildes. Senkrecht
+// (axis "y"): steht bei x = at, reicht von y = from bis y = to, Beschriftung
+// links daneben. Waagerecht (axis "x"): liegt bei y = at, reicht von x = from
+// bis x = to, Beschriftung darüber.
+export type ImageMeasure = {
+  label: string;
+  axis: "x" | "y";
+  at: number;
+  from: number;
+  to: number;
+};
+
+// Kurzer Hinweis unten im Galeriebild, z. B. „Ca. 50 Stunden Brenndauer".
+export type ImageOverlay = {
+  caption: string;
+  // Helligkeit des Fotos: "light" bekommt dunkle Schrift, "dark" helle.
+  tone: "light" | "dark";
+  measures?: ImageMeasure[];
 };
 
 export type ProductFact = { label: string; value: string };

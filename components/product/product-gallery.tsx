@@ -1,11 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { cn } from "@/lib/utils";
-import type { ProductImage, ProductVideo } from "@/lib/products/types";
+import type {
+  ImageMeasure,
+  ImageOverlay,
+  ProductImage,
+  ProductVideo,
+} from "@/lib/products/types";
 import { LabelFrame } from "./label-frame";
 
 const SWIPE_THRESHOLD_PX = 50;
@@ -17,6 +22,113 @@ const glassButton =
 
 // Zoom von der Unterkante aus: Oben fällt leere Fläche weg, der Tisch bleibt.
 const FRAMING_CLASS = { close: "origin-bottom scale-125" } as const;
+
+// Schrift auf Fotos: Ein leichter Verlauf hinter dem Bildtext hält den
+// Kontrast, auch wenn das Motiv unten unruhig wird.
+const OVERLAY_TONE = {
+  light: { text: "text-black/80", scrim: "from-white/70" },
+  dark: { text: "text-white", scrim: "from-black/60" },
+} as const;
+
+function MeasureLine({ measure }: { measure: ImageMeasure }) {
+  const vertical = measure.axis === "y";
+  const length = `${measure.to - measure.from}%`;
+  const line = "absolute border-current/60";
+  return (
+    <div
+      className={cn(line, vertical ? "border-l" : "border-t")}
+      style={
+        vertical
+          ? { left: `${measure.at}%`, top: `${measure.from}%`, height: length }
+          : { top: `${measure.at}%`, left: `${measure.from}%`, width: length }
+      }
+    >
+      <span
+        className={cn(
+          line,
+          vertical
+            ? "top-0 -left-1.5 w-3 border-t"
+            : "-top-1.5 left-0 h-3 border-l"
+        )}
+      />
+      <span
+        className={cn(
+          line,
+          vertical
+            ? "bottom-0 -left-1.5 w-3 border-t"
+            : "-top-1.5 right-0 h-3 border-l"
+        )}
+      />
+      <span
+        className={cn(
+          "absolute text-sm whitespace-nowrap tabular-nums",
+          vertical
+            ? "top-1/2 right-3 -translate-y-1/2"
+            : "bottom-3 left-1/2 -translate-x-1/2"
+        )}
+      >
+        {measure.label}
+      </span>
+    </div>
+  );
+}
+
+type GalleryOverlayProps = {
+  image: ProductImage;
+  overlay: ImageOverlay;
+  active: boolean;
+};
+
+function GalleryOverlay({ image, overlay, active }: GalleryOverlayProps) {
+  const tone = OVERLAY_TONE[overlay.tone];
+  const ratio = `${image.width} / ${image.height}`;
+  return (
+    <div
+      aria-hidden={!active}
+      className={cn(
+        "pointer-events-none absolute inset-0 transition-opacity duration-500 ease-out motion-reduce:transition-none",
+        tone.text,
+        active ? "opacity-100" : "opacity-0"
+      )}
+    >
+      {overlay.measures ? (
+        // Deckt sich mit dem Foto, auch wo object-cover es beschneidet:
+        // gleiche Proportionen, mindestens fensterfüllend, mittig. Die Maße
+        // stehen zusätzlich im Alt-Text, deshalb für Screenreader versteckt.
+        <div
+          aria-hidden
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          style={{
+            aspectRatio: ratio,
+            width: `max(100cqw, 100cqh * ${ratio})`,
+          }}
+        >
+          {overlay.measures.map((measure) => (
+            <MeasureLine key={measure.label} measure={measure} />
+          ))}
+        </div>
+      ) : null}
+      <p
+        className={cn(
+          "absolute inset-x-0 bottom-0 bg-linear-to-t to-transparent px-6 pt-16 pb-6 text-center text-sm text-balance",
+          tone.scrim
+        )}
+      >
+        {/* Gruppen wie „Blüten & Gewürz" bleiben zusammen, umbrochen wird
+            nur nach einem Trennpunkt, damit keine Zeile mit „·" beginnt. */}
+        {overlay.caption.split(" · ").map((part, partIndex, parts) => (
+          <Fragment key={part}>
+            {partIndex > 0 ? " " : null}
+            <span className="whitespace-nowrap">
+              {part}
+              {partIndex < parts.length - 1 ? " ·" : null}
+            </span>
+          </Fragment>
+        ))}
+      </p>
+    </div>
+  );
+}
 
 type GalleryVideoProps = {
   video: ProductVideo;
@@ -111,7 +223,8 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
       <div className="relative aspect-60/71">
         <LabelFrame className="absolute inset-0 size-full text-foreground" />
         <div
-          className="group absolute inset-x-1/15 inset-y-1/17 overflow-hidden rounded-t-label-arch bg-secondary"
+          // container-type: Maßlinien rechnen mit der Fenstergröße (cqw/cqh).
+          className="group [container-type:size] absolute inset-x-1/15 inset-y-1/17 overflow-hidden rounded-t-label-arch bg-secondary"
           role="group"
           aria-roledescription="Bildergalerie"
           aria-label="Produktbilder"
@@ -151,6 +264,17 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
                 video={image.video}
                 active={imageIndex === index}
                 className={image.framing && FRAMING_CLASS[image.framing]}
+              />
+            ) : null
+          )}
+
+          {images.map((image, imageIndex) =>
+            image.overlay ? (
+              <GalleryOverlay
+                key={image.src}
+                image={image}
+                overlay={image.overlay}
+                active={imageIndex === index}
               />
             ) : null
           )}

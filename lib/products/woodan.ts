@@ -103,9 +103,10 @@ export const woodan: ProductContent = {
   },
   // Stand Junip (Shopify-Metafeld junip.rating_*), 11.12.2026
   rating: { average: 5, count: 3 },
-  // Reihenfolge: Stimmung, Produkt klar, Größe, Wohnsituation, Details.
-  // Helle und dunkle Motive wechseln sich ab, damit die Galerie nicht
-  // eintönig wirkt. Alle Motive KI-generiert (Nano Banana 3), siehe oben.
+  // Jedes Bild beantwortet eine Frage vor dem Kauf: Wie wirkt sie, wie sieht
+  // sie aus, wie groß ist sie, wie riecht sie, wie lange brennt sie, was
+  // steckt drin, wo passt sie hin. Ab Bild 3 mit kurzem Text (Brians Freigabe
+  // vom 11.12.2026). Alle Motive KI-generiert (Nano Banana 3), siehe oben.
   images: [
     keyVisual,
     {
@@ -115,40 +116,54 @@ export const woodan: ProductContent = {
       height: 2001,
     },
     {
-      src: "/images/woodan/woodan-hands.jpg",
-      alt: "Zwei Hände halten die brennende Woodan Duftkerze vor einem hellen Strickpullover und zeigen ihre Größe",
+      src: "/images/woodan/woodan-size.jpg",
+      alt: "Woodan Duftkerze frontal vor hellem Hintergrund mit Maßlinien: 9 cm hoch, 7,7 cm Durchmesser",
       width: 1600,
       height: 2001,
+      overlay: {
+        caption: "Inhalt: 220 g",
+        tone: "light",
+        // Maße laut Shop (90 mm hoch, 77 mm Ø). Die Positionen sind am Glas
+        // im Foto ausgemessen: Randoberkante bis Boden, Außenkanten des Rands.
+        measures: [
+          { label: "9 cm", axis: "y", at: 25.4, from: 33.7, to: 76.7 },
+          { label: "Ø 7,7 cm", axis: "x", at: 30.4, from: 29.8, to: 69.9 },
+        ],
+      },
     },
     {
-      src: "/images/woodan/woodan-lifestyle.jpg",
-      alt: "Brennende Woodan Duftkerze auf einem Beistelltisch neben einem Ledersessel, daneben ein Buch und ein Glas Cognac",
+      src: "/images/woodan/woodan-scent.jpg",
+      alt: "Brennende Woodan Duftkerze auf hellem Kalkstein, umgeben von ihren Duftzutaten: Zitrone, Limette, Minze, Cognac, Jasmin, Iriswurzel, Nelken, Vetiver, Eichenholz, Weihrauch und Tabakblätter",
       width: 1600,
       height: 2001,
-    },
-    {
-      src: "/images/woodan/woodan-desk.jpg",
-      alt: "Brennende Woodan Duftkerze tagsüber auf einem Eichenschreibtisch am Fenster, daneben ein Espresso und ein Lederbuch mit Füller",
-      width: 1600,
-      height: 2001,
+      overlay: {
+        caption: "Zitrus & Cognac · Blüten & Gewürz · Rauch & Holz",
+        tone: "light",
+      },
     },
     {
       src: "/images/woodan/woodan-top.jpg",
       alt: "Brennende Woodan Duftkerze von oben mit gleichmäßig geschmolzenem Wachs, umgeben von Tabakblättern, Nelken, Rinde und Weihrauch",
       width: 1600,
       height: 2001,
+      overlay: { caption: "Ca. 50 Stunden Brenndauer", tone: "dark" },
     },
     {
-      src: "/images/woodan/woodan-sideboard.jpg",
-      alt: "Brennende Woodan Duftkerze auf einem Nussbaum-Sideboard neben Bildbänden, einer Schallplatte und einer Messinglampe",
+      src: "/images/woodan/woodan-material.jpg",
+      alt: "Nahaufnahme des unbenutzten Baumwolldochts in der glatten, cremeweißen Wachsoberfläche der Woodan Duftkerze",
       width: 1600,
       height: 2001,
+      overlay: {
+        caption: "Natürliche Wachsmischung · Baumwolldocht · vegan",
+        tone: "light",
+      },
     },
     {
-      src: "/images/woodan/woodan-macro.jpg",
-      alt: "Nahaufnahme der Flamme und des geschmolzenen Wachses der Woodan Duftkerze",
+      src: "/images/woodan/woodan-lifestyle.jpg",
+      alt: "Brennende Woodan Duftkerze auf einem Beistelltisch neben einem Ledersessel, daneben ein Buch und ein Glas Cognac",
       width: 1600,
       height: 2001,
+      overlay: { caption: "Ideal für mittelgroße Räume", tone: "dark" },
     },
   ],
   fallbackPurchase: {
