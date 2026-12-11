@@ -115,7 +115,7 @@ describe("PurchasePanel", () => {
     );
     expect(checkoutLink()).toHaveTextContent(/55,00\s€/);
     expect(
-      screen.getByText(/versand innerhalb deutschlands ist kostenlos/i)
+      screen.getByText(/kostenloser versand innerhalb deutschlands/i)
     ).toBeInTheDocument();
   });
 
@@ -144,5 +144,22 @@ describe("PurchasePanel", () => {
     renderPanel(false);
     expect(screen.queryByRole("link", { name: /jetzt bestellen/i })).toBeNull();
     expect(screen.getByRole("button", { name: "Ausverkauft" })).toBeDisabled();
+  });
+
+  it("flags only the set with the lowest price per candle", () => {
+    renderPanel();
+    expect(
+      row(/3 kerzen/i).getByText(/bester preis pro kerze/i)
+    ).toBeInTheDocument();
+    expect(row(/2 kerzen/i).queryByText(/bester preis/i)).toBeNull();
+    expect(row(/1 kerze/i).queryByText(/bester preis/i)).toBeNull();
+  });
+
+  it("tells in the list that the mini candle cannot be ordered yet", () => {
+    renderPanel();
+    expect(
+      row(/mini-kerze/i).getByText(/bald erhältlich/i)
+    ).toBeInTheDocument();
+    expect(row(/1 kerze/i).queryByText(/bald erhältlich/i)).toBeNull();
   });
 });

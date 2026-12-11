@@ -5,12 +5,13 @@ import { PaymentIcons } from "./payment-icons";
 import { ProductGallery } from "./product-gallery";
 import { PurchasePanel } from "./purchase-panel";
 import { RatingStars } from "./rating-stars";
-import { ScentTeaser } from "./scent-teaser";
+import { ScentNotes } from "./scent-notes";
 
+// Geschützte Leerzeichen (\u00a0) halten Zahl und Einheit in einer Zeile.
 const BENEFITS = [
-  { icon: Flame, text: "Ca. 50 Stunden Brenndauer" },
+  { icon: Flame, text: "Ca.\u00a050\u00a0Stunden Brenndauer" },
   { icon: Leaf, text: "Vegan, CMR- & phthalatfrei" },
-  { icon: RotateCcw, text: "14 Tage kostenlose Rücksendung" },
+  { icon: RotateCcw, text: "14\u00a0Tage kostenlose Rücksendung" },
   { icon: ShieldCheck, text: "Natürliche Wachsmischung" },
 ] as const;
 
@@ -33,17 +34,10 @@ export function ProductHero({
           dass die Kaufbox gequetscht wirkt. */}
       <div className="container mx-auto grid max-w-7xl gap-x-16 gap-y-6 pt-4 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-5 lg:pt-2 lg:pb-24">
         <div className="lg:col-start-2 lg:row-start-1 lg:max-w-xl">
-          {/* Bewertung neben der Produktart statt in einer eigenen Zeile:
-              spart am Desktop Höhe für die Kaufbox, am Handy bricht sie um. */}
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-            <p className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-              {product.kind}
-            </p>
-            <RatingStars
-              average={product.rating.average}
-              count={product.rating.count}
-            />
-          </div>
+          <RatingStars
+            average={product.rating.average}
+            count={product.rating.count}
+          />
           <h1
             id="product-title"
             className="mt-2 font-heading text-5xl leading-none lg:text-6xl"
@@ -63,10 +57,10 @@ export function ProductHero({
           </p>
 
           <div className="mt-6">
-            <ScentTeaser tiers={product.scent.tiers} />
+            <ScentNotes notes={product.scent.keyNotes} />
           </div>
 
-          <div className="mt-6">
+          <div className="mt-4">
             <PurchasePanel
               offers={offers}
               initialOfferId={product.defaultOfferId}
@@ -74,17 +68,25 @@ export function ProductHero({
             />
           </div>
 
-          <ul className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-            {BENEFITS.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-3">
-                <Icon className="size-4 shrink-0 text-scent" aria-hidden />
-                {text}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6">
+          <div className="mt-4 flex justify-center">
             <PaymentIcons />
+          </div>
+
+          {/* Eine Reihe aus vier gleichen Feldern, sobald die Spalte breit
+              genug ist (Container-Abfrage statt Bildschirmbreite: Am Tablet
+              ist die Spalte schmaler als am Handy quer). */}
+          <div className="@container mt-6 border-t border-border pt-6">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-6 text-center text-sm @lg:grid-cols-4 @lg:gap-x-0 @lg:divide-x @lg:divide-border">
+              {BENEFITS.map(({ icon: Icon, text }) => (
+                <li
+                  key={text}
+                  className="flex flex-col items-center gap-2 px-2 text-balance"
+                >
+                  <Icon className="size-5 shrink-0 text-scent" aria-hidden />
+                  {text}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

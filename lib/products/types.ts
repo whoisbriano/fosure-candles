@@ -49,13 +49,14 @@ export type ProductOfferPlan = {
 export type ProductContent = {
   handle: string;
   name: string;
-  kind: string;
   claim: string;
   story: string;
   facts: ProductFact[];
   scent: {
     headline: string;
     intro: string;
+    // Die prägenden Noten für die Kurzzeile in der Kaufbox.
+    keyNotes: string[];
     tiers: ScentTier[];
     intensity: string;
     traits: ScentTrait[];

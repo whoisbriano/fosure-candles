@@ -209,7 +209,7 @@ export function ProductGallery({ images }: { images: ProductImage[] }) {
           </ul>
           <p
             aria-live="polite"
-            className="shrink-0 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+            className="shrink-0 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
           >
             <span className="sr-only">Bild </span>
             <span>

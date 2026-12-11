@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { formatPrice, formatPriceShort } from "@/lib/format";
 import type { Offer } from "@/lib/products/offers";
 import { getFreeShippingProgress } from "@/lib/shipping";
+import { cn } from "@/lib/utils";
 import { buildCartPermalink } from "@/lib/shopify/cart-permalink";
 import { DeliveryEstimate } from "./delivery-estimate";
 
@@ -39,21 +40,20 @@ export function PurchasePanel({
   return (
     <div>
       <fieldset>
-        <legend className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
-          Wähle dein Set
-        </legend>
-        <div className="mt-2 space-y-2">
+        <legend className="text-sm font-medium">Wähle dein Set</legend>
+        {/* Abstand 12 px: Die Marke „Bester Preis" sitzt auf der Oberkante
+            ihrer Zeile und braucht Luft zur Zeile darüber.
+            Container-Abfrage (@lg) statt Bildschirmbreite: Am Tablet ist die
+            Kaufbox-Spalte schmaler als auf einem quer gehaltenen Handy. */}
+        <div className="@container mt-2 space-y-3">
           {offers.map((offer) => {
-            const tags = [
-              offer.savings ? `Spare ${formatPriceShort(offer.savings)}` : null,
-              getFreeShippingProgress(offer.total.amount).reached
-                ? "Gratis-Versand"
-                : null,
-            ].filter((tag) => tag !== null);
+            const freeShipping =
+              offer.orderable &&
+              getFreeShippingProgress(offer.total.amount).reached;
             return (
               <label
                 key={offer.id}
-                className="flex cursor-pointer items-center gap-3 rounded-md border border-border py-2 pr-4 pl-3 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background"
+                className="relative flex cursor-pointer items-center gap-2 rounded-md border border-border px-3 py-2 transition-colors hover:border-input has-checked:border-foreground has-checked:bg-card has-checked:ring-1 has-checked:ring-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring @xs:gap-3 @xs:pr-4"
               >
                 <input
                   type="radio"
@@ -77,16 +77,17 @@ export function PurchasePanel({
                   sizes="44px"
                   className="size-11 shrink-0 rounded-sm bg-secondary object-cover"
                 />
-                {/* Am Handy drei Zeilen (Titel, Größe, Vorteile über die volle
-                    Breite), ab sm zwei: So bricht nirgends Text mitten im Wort. */}
-                <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 sm:items-center">
-                  <span className="flex flex-col sm:flex-row sm:items-baseline sm:gap-x-2">
+                {/* In schmalen Spalten drei Zeilen (Titel, Größe, Vorteile über
+                    die volle Breite), in breiten zwei: So bricht nirgends Text
+                    mitten im Wort. */}
+                <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 @lg:items-center">
+                  <span className="flex flex-col @lg:flex-row @lg:items-baseline @lg:gap-x-2">
                     <span className="font-medium">{offer.title}</span>
                     <span className="text-sm text-muted-foreground">
                       {offer.size}
                     </span>
                   </span>
-                  <span className="text-right sm:row-span-2">
+                  <span className="text-right @lg:row-span-2">
                     <span className="flex items-baseline justify-end gap-2">
                       {offer.regularTotal ? (
                         <span className="text-sm text-muted-foreground tabular-nums">
@@ -94,7 +95,7 @@ export function PurchasePanel({
                           <s>{formatPrice(offer.regularTotal)}</s>
                         </span>
                       ) : null}
-                      <span className="font-semibold tabular-nums">
+                      <span className="leading-6 font-semibold tabular-nums @lg:text-lg">
                         {formatPrice(offer.total)}
                       </span>
                     </span>
@@ -104,18 +105,47 @@ export function PurchasePanel({
                       </span>
                     ) : null}
                   </span>
-                  {tags.length > 0 ? (
-                    <span className="col-span-2 flex flex-wrap gap-x-3 font-mono text-xs tracking-wide text-scent uppercase sm:col-span-1">
-                      {tags.map((tag) => (
-                        <span key={tag}>{tag}</span>
-                      ))}
-                    </span>
-                  ) : offer.hint ? (
-                    <span className="col-span-2 text-sm text-muted-foreground sm:col-span-1">
-                      {offer.hint}
-                    </span>
-                  ) : null}
+                  <span className="col-span-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm @lg:col-span-1">
+                    {offer.savings ? (
+                      <span className="rounded-sm bg-cta px-2 py-0.5 text-xs font-semibold text-cta-foreground">
+                        Spare {formatPriceShort(offer.savings)}
+                      </span>
+                    ) : null}
+                    {freeShipping ? (
+                      <span className="flex items-center gap-1">
+                        {/* Auf sehr schmalen Handys fehlt der Platz fürs Icon. */}
+                        <Truck
+                          className="hidden size-4 shrink-0 @xs:block"
+                          aria-hidden
+                        />
+                        Gratis-Versand
+                      </span>
+                    ) : null}
+                    {offer.orderable ? null : (
+                      <span className="rounded-sm px-2 py-0.5 text-xs font-medium ring-1 ring-input ring-inset">
+                        Bald erhältlich
+                      </span>
+                    )}
+                    {!offer.savings && !freeShipping && offer.hint ? (
+                      <span
+                        className={cn(
+                          "text-muted-foreground",
+                          // Neben der Marke ist in schmalen Spalten kein Platz.
+                          !offer.orderable && "hidden @lg:inline"
+                        )}
+                      >
+                        {offer.hint}
+                      </span>
+                    ) : null}
+                  </span>
                 </span>
+                {/* Steht im Code hinter dem Inhalt, damit Screenreader zuerst
+                    das Angebot und dann die Auszeichnung vorlesen. */}
+                {offer.bestValue ? (
+                  <span className="absolute -top-2 right-3 rounded-sm bg-foreground px-2 text-xs leading-4 font-medium text-background">
+                    Bester Preis pro Kerze
+                  </span>
+                ) : null}
               </label>
             );
           })}
@@ -123,7 +153,12 @@ export function PurchasePanel({
       </fieldset>
 
       {selected.orderable ? (
-        <Button asChild size="lg" className="mt-3 h-12 w-full text-base">
+        <Button
+          asChild
+          variant="cta"
+          size="lg"
+          className="mt-3 h-12 w-full text-base font-semibold"
+        >
           <a href={buildCartPermalink(selected.lines)}>
             <ShoppingBag aria-hidden />
             Jetzt bestellen · {formatPrice(selected.total)}
@@ -134,21 +169,19 @@ export function PurchasePanel({
           {selected.title}: bald bestellbar
         </Button>
       )}
-      <p className="mt-2 text-center text-xs text-muted-foreground">
-        inkl. MwSt. · sicherer Checkout über unseren Shop
-      </p>
-
-      {selected.orderable ? (
-        <div className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
-          <DeliveryEstimate />
-          <p className="flex items-center gap-3">
-            <Truck className="size-4 shrink-0 text-scent" aria-hidden />
-            {shipping.reached
-              ? "Dein Versand innerhalb Deutschlands ist kostenlos."
-              : `Noch ${formatPrice({ ...selected.total, amount: shipping.remaining })} bis zum kostenlosen Versand (DE).`}
-          </p>
-        </div>
-      ) : null}
+      {/* Alles, was direkt zum Kauf gehört, steht mittig unter dem Button:
+          erst die Lieferzeit, darunter klein Steuer und Versand. */}
+      <div className="mt-3 space-y-1 text-center">
+        {selected.orderable ? <DeliveryEstimate /> : null}
+        <p className="text-xs text-muted-foreground">
+          inkl. MwSt.
+          {selected.orderable
+            ? shipping.reached
+              ? " · Kostenloser Versand innerhalb Deutschlands"
+              : ` · Noch ${formatPrice({ ...selected.total, amount: shipping.remaining })} bis zum kostenlosen Versand (DE)`
+            : null}
+        </p>
+      </div>
     </div>
   );
 }

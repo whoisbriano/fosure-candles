@@ -9,7 +9,7 @@ export function ScentProfile({ intensity, traits }: ScentProfileProps) {
   return (
     <div className="border-t border-border pt-6">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-mono text-xs tracking-widest text-muted-foreground uppercase">
+        <h3 className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
           Duftprofil
         </h3>
         <p className="text-sm">

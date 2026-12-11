@@ -19,10 +19,13 @@ const fontSans = Onest({
   display: "swap",
 });
 
+// Nur noch für die Fehler-ID auf den Fehlerseiten. Ohne Vorladen kostet die
+// Schrift auf den Landingpages keine Anfrage.
 const fontMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-family-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

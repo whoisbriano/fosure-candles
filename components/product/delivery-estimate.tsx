@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { PackageCheck } from "lucide-react";
 import { DELIVERY_DAYS, formatDeliveryWindow } from "@/lib/delivery";
 
 const subscribe = () => () => {};
@@ -17,14 +16,21 @@ export function DeliveryEstimate() {
   );
 
   return (
-    <p className="flex items-center gap-3">
-      <PackageCheck className="size-4 shrink-0 text-scent" aria-hidden />
-      <span>
-        <span className="font-medium">Auf Lager.</span>{" "}
-        {deliveryWindow
-          ? `Voraussichtlich bei dir: ${deliveryWindow}`
-          : `Bei dir in ${DELIVERY_DAYS.min}–${DELIVERY_DAYS.max} Werktagen`}
-      </span>
+    <p className="text-sm text-balance">
+      {/* Der Punkt ist Schmuck: Die Aussage steht als Text daneben. */}
+      <span
+        aria-hidden
+        className="mr-2 inline-block size-2 rounded-full bg-success align-middle"
+      />
+      <span className="font-medium">Auf Lager.</span>{" "}
+      {deliveryWindow ? (
+        <>
+          Voraussichtlich bei dir:{" "}
+          <span className="whitespace-nowrap">{deliveryWindow}</span>
+        </>
+      ) : (
+        `Bei dir in ${DELIVERY_DAYS.min}–${DELIVERY_DAYS.max} Werktagen`
+      )}
     </p>
   );
 }

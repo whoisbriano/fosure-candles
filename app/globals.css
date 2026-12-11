@@ -58,6 +58,10 @@
   --color-scent: hsl(var(--scent));
   --color-rating: hsl(var(--rating));
 
+  --color-cta: hsl(var(--cta));
+  --color-cta-hover: hsl(var(--cta-hover));
+  --color-cta-foreground: hsl(var(--cta-foreground));
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -137,6 +141,14 @@
     /* Bewertungssterne. Gelb hat auf hellem Grund wenig Kontrast, deshalb
        steht die Note immer zusätzlich als Text daneben. */
     --rating: 43 96% 50%;
+
+    /* Signalfarbe für den Kauf-Button und Spar-Hinweise: Zinnoberrot, wie die
+       roten Auszeichnungen in alten Frakturdrucken. Weiß darauf 5.2:1, im
+       Hover 6.6:1 (WCAG AA verlangt 4.5:1). Bewusst nur dort einsetzen, sonst
+       verliert der Button seine Wirkung. */
+    --cta: 10 80% 44%;
+    --cta-hover: 10 80% 38%;
+    --cta-foreground: 0 0% 100%;
 
     --radius: 0.5rem;
   }

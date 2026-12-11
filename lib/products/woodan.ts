@@ -25,7 +25,6 @@ const offerImage = (name: string): ProductImage => ({
 export const woodan: ProductContent = {
   handle: "woodan",
   name: "Woodan",
-  kind: "Duftkerze · 220 g",
   claim: "Aromatisch. Kräftig. Rauchig.",
   story:
     "Süßer Tabak trifft auf edle Gewürze und einen Hauch Cognac. Woodan riecht nach Ledersessel, Kaminholz und dem letzten Glas des Abends.",
@@ -38,6 +37,7 @@ export const woodan: ProductContent = {
     headline: "So riecht Woodan.",
     intro:
       "Ein Duft in drei Akten: Er beginnt hell und frisch, wird warm und würzig und bleibt als weicher Rauch im Raum.",
+    keyNotes: ["Tabak", "Cognac", "Eichenholz", "Weihrauch"],
     tiers: [
       {
         id: "kopf",

@@ -11,7 +11,7 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
     <section id="duft" aria-labelledby="scent-title" className="scroll-mt-8">
       <div className="container mx-auto grid max-w-7xl gap-12 py-16 lg:grid-cols-12 lg:py-24">
         <div className="lg:col-span-4">
-          <p className="font-mono text-xs tracking-widest text-scent uppercase">
+          <p className="text-xs font-medium tracking-widest text-scent uppercase">
             Die Duftpyramide
           </p>
           <h2
@@ -44,7 +44,7 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
                 />
               </div>
               <div className="sm:mt-6">
-                <p className="font-mono text-xs tracking-widest text-scent uppercase">
+                <p className="text-xs font-medium tracking-widest text-scent uppercase">
                   0{index + 1} · {tier.label}
                 </p>
                 <h3 className="mt-2 font-heading text-3xl leading-tight">
@@ -56,7 +56,7 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {tier.description}
                 </p>
-                <ul className="mt-4 flex flex-wrap gap-x-2 font-mono text-xs">
+                <ul className="mt-4 flex flex-wrap gap-x-2 text-sm">
                   {tier.notes.map((note) => (
                     <li key={note} className="not-last:after:content-[',']">
                       {note}
