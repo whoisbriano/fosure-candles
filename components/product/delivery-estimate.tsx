@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { DELIVERY_DAYS, formatDeliveryWindow } from "@/lib/delivery";
+import { CARRIER, DELIVERY_DAYS, formatDeliveryWindow } from "@/lib/delivery";
 
 const subscribe = () => () => {};
 
@@ -25,14 +25,15 @@ export function DeliveryEstimate() {
       <span className="font-medium">Auf Lager.</span>{" "}
       {deliveryWindow ? (
         <>
-          Voraussichtlich bei dir:{" "}
+          Mit <span className="font-medium">{CARRIER}</span> voraussichtlich bei
+          dir:{" "}
           <span className="font-semibold whitespace-nowrap">
             {deliveryWindow}
           </span>
         </>
       ) : (
         <>
-          Bei dir in{" "}
+          Mit <span className="font-medium">{CARRIER}</span> bei dir in{" "}
           <span className="font-semibold whitespace-nowrap">
             {DELIVERY_DAYS.min}–{DELIVERY_DAYS.max} Werktagen
           </span>

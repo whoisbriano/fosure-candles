@@ -3,6 +3,10 @@ export type DeliveryDays = { min: number; max: number };
 // Laut Shop: Lieferung in der Regel 1–3 Werktage nach Bestelleingang.
 export const DELIVERY_DAYS: DeliveryDays = { min: 1, max: 3 };
 
+// Laut Brian (11.12.2026) verschickt Fosure mit DHL. Im Shop steht das bisher
+// nirgends, die Versandseite dort ist leer.
+export const CARRIER = "DHL";
+
 const WEEKDAY_LABELS = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];
 const MONTH_LABELS = [
   "Jan.",
