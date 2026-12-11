@@ -7,35 +7,33 @@ const ICONS: Record<ScentIcon, LucideIcon> = {
   wood: TreeDeciduous,
 };
 
-// Kurzfassung der Duftpyramide in der Kaufbox: Kopf-, Herz- und Basisnote
-// nebeneinander, springt zur ausführlichen Pyramide. Symbole statt Fotos, weil
-// Fotos in dieser Größe nicht lesbar sind.
+// Kurzfassung der Duftpyramide in der Kaufbox: Kopf-, Herz- und Basisnote als
+// drei weiche Kacheln, springt zur ausführlichen Pyramide. Symbole statt
+// Fotos, weil Fotos in dieser Größe nicht lesbar sind.
 export function ScentNotes({ tiers }: { tiers: ScentTier[] }) {
   const summary = tiers.map((tier) => `${tier.label} ${tier.title}`).join(", ");
   return (
-    // Container-Abfrage: Nebeneinander mit Symbol links erst, wenn die Spalte
-    // breit genug ist (Desktop). Am Tablet und Handy steht das Symbol oben.
     <div className="@container">
       <a
         href="#duft"
         aria-label={`Duftnoten: ${summary}. Zur Duftpyramide`}
-        className="group grid grid-cols-3 divide-x divide-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-hidden"
+        className="group grid grid-cols-3 gap-2 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background focus-visible:outline-hidden @lg:gap-3"
       >
         {tiers.map((tier) => {
           const Icon = ICONS[tier.icon];
           return (
             <span
               key={tier.id}
-              className="flex flex-col items-center gap-2 px-2 text-center first:pl-0 last:pr-0 @lg:flex-row @lg:gap-3 @lg:px-4 @lg:text-left"
+              className="flex flex-col items-center gap-1.5 rounded-lg bg-muted px-2 py-4 text-center"
             >
-              <Icon className="size-5 shrink-0 text-scent" aria-hidden />
-              <span>
-                <span className="block text-xs text-muted-foreground">
-                  {tier.label}
-                </span>
-                <span className="block font-heading text-base leading-tight text-balance underline-offset-4 group-hover:underline @lg:whitespace-nowrap">
-                  {tier.title}
-                </span>
+              <Icon className="mb-1 size-5 shrink-0 text-scent" aria-hidden />
+              <span className="text-xs text-muted-foreground">
+                {tier.label}
+              </span>
+              {/* "&" hängt am Wort davor, damit alle drei Titel gleich
+                  umbrechen ("Rauch &" / "Holz" statt "Rauch" / "& Holz"). */}
+              <span className="font-heading text-base leading-tight text-balance underline-offset-4 group-hover:underline">
+                {tier.title.replaceAll(" & ", " & ")}
               </span>
             </span>
           );
