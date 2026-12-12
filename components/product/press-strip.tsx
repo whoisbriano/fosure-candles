@@ -31,7 +31,9 @@ const PRESS = [
 
 export function PressStrip() {
   return (
-    <div className="border-y border-border">
+    // Volle Breite, ohne eigene Linien: Die Linien zwischen den Sektionen
+    // zieht die Seite, und sie sollen bis zum Bildschirmrand laufen.
+    <div>
       <div className="container mx-auto flex max-w-7xl flex-col items-center gap-6 py-10 sm:flex-row sm:justify-center sm:gap-12">
         <p className="text-xs font-medium tracking-widest text-muted-foreground uppercase">
           Bekannt aus

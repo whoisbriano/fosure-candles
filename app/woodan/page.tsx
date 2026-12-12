@@ -52,7 +52,9 @@ export default async function WoodanPage() {
   return (
     <div className="scent-woodan min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <main>
+      {/* Zwischen allen Sektionen eine feine Linie über die volle Breite
+          (Brian, 12.12.2026). Neue Sektionen bekommen sie automatisch. */}
+      <main className="divide-y divide-border">
         <ProductHero
           product={woodan}
           offers={offers}
