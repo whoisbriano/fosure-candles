@@ -4,6 +4,7 @@ import { ProductHero } from "@/components/product/product-hero";
 import { ReviewsSection } from "@/components/product/reviews-section";
 import { ScentProfile } from "@/components/product/scent-profile";
 import { ScentPyramid } from "@/components/product/scent-pyramid";
+import { SiteFooter } from "@/components/product/site-footer";
 import { SiteHeader } from "@/components/product/site-header";
 import { buildOffers } from "@/lib/products/offers";
 import { woodan } from "@/lib/products/woodan";
@@ -67,6 +68,7 @@ export default async function WoodanPage() {
         <ScentProfile scent={woodan.scent} />
         <ReviewsSection source={fosureReviewSource} reviews={fosureReviews} />
       </main>
+      <SiteFooter />
     </div>
   );
 }

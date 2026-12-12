@@ -1,6 +1,7 @@
 // Shopify-Warenkorb-Permalink: legt den Warenkorb an und springt direkt in den
 // Checkout des Shops, ganz ohne API-Aufruf. https://shopify.dev/docs/apps/build/checkout/create-cart-permalinks
-const SHOP_ORIGIN = "https://fosurecandles.com";
+import { SHOP_ORIGIN } from "./shop-origin";
+
 const VARIANT_GID_PREFIX = "gid://shopify/ProductVariant/";
 
 export const MAX_QUANTITY = 10;
