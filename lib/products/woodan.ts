@@ -41,6 +41,9 @@ export const woodan: ProductContent = {
     headline: "So riecht Woodan.",
     intro:
       "Ein Duft in drei Akten: Er beginnt hell und frisch, wird warm und würzig und bleibt als weicher Rauch im Raum.",
+    // Die drei Bilder folgen dem Intro als Verlauf von hell nach dunkel, jedes
+    // mit eigenem Licht, Untergrund und Blickwinkel; vorher waren sie sich zu
+    // ähnlich (Brian, 12.12.2026). KI-generiert mit Nano Banana 3.
     tiers: [
       {
         id: "kopf",
@@ -53,7 +56,7 @@ export const woodan: ProductContent = {
           "Ein heller, frischer Auftakt, abgerundet mit einem Schuss Cognac.",
         image: {
           src: "/images/woodan/duft-kopf.jpg",
-          alt: "Halbierte Zitrone, Limettenspalten, frische Minze und ein Glas Cognac auf dunklem Holz",
+          alt: "Halbierte Zitrone mit Zestenlocke, Limettenspalten, frische Minze und ein Glas Cognac auf hellem Eichenholz im Morgenlicht",
           width: 1200,
           height: 1500,
         },
@@ -69,7 +72,7 @@ export const woodan: ProductContent = {
           "Jetzt wird es warm und würzig: Nelke und Vetiver treffen auf Jasmin.",
         image: {
           src: "/images/woodan/duft-herz.jpg",
-          alt: "Jasminblüten, Iriswurzel, Nelken auf einem Messinglöffel und ein Bündel Vetiver auf dunklem Holz",
+          alt: "Jasminblüten, Nelken, Iriswurzel, ein Bündel Vetiver und eine Messingschale mit Gewürz auf rostbraunem Leinen, von oben im warmen Licht",
           width: 1200,
           height: 1500,
         },
@@ -85,7 +88,7 @@ export const woodan: ProductContent = {
           "Süßer Tabak, Eichenholz und Weihrauch, weich gebettet auf Moschus.",
         image: {
           src: "/images/woodan/duft-basis.jpg",
-          alt: "Eichenholzscheit, glimmender Weihrauch in einer Messingschale und Tabakblätter auf dunklem Holz",
+          alt: "Glimmendes Weihrauchharz in einer Messingschale mit aufsteigendem Rauch, ein Eichenscheit, getrocknete Tabakblätter und brauner Samt im Dunkeln",
           width: 1200,
           height: 1500,
         },
