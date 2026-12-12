@@ -96,15 +96,35 @@ export const woodan: ProductContent = {
         },
       },
     ],
-    // Einschätzung aus Duftnoten und Beschreibung, noch von Fosure zu bestätigen.
+    // Einschätzung aus Duftnoten und Beschreibung, noch von Fosure zu
+    // bestätigen: Intensität, Stufen und welche Noten welche Facette tragen.
     intensity: "Kräftig",
     traits: [
-      { label: "Holzig", level: 5 },
-      { label: "Rauchig", level: 4 },
-      { label: "Würzig", level: 4 },
-      { label: "Süß", level: 3 },
-      { label: "Frisch", level: 2 },
+      { label: "Holzig", level: 5, notes: ["Eiche", "Irisholz"] },
+      { label: "Rauchig", level: 4, notes: ["Weihrauch", "Tabak"] },
+      { label: "Würzig", level: 4, notes: ["Nelke", "Vetiver"] },
+      { label: "Süß", level: 3, notes: ["Tabak", "Moschus"] },
+      { label: "Frisch", level: 2, notes: ["Zitrone", "Limette", "Minze"] },
     ],
+    // KI-generiert (Nano Banana 3) und danach neu gesetzt: Kerze exakt in der
+    // Mitte, jede Zutatengruppe auf der Achse ihrer Facette, Grund reines
+    // Weiß. Die Umrisse sind am fertigen Bild gemessen. Ein neues Bild braucht
+    // neue Maße und einen neuen Dateinamen.
+    plate: {
+      image: {
+        src: "/images/woodan/duft-profil-zutaten.jpg",
+        alt: "Brennende Woodan Duftkerze von oben auf weißem Grund. Im Kreis um sie liegen Eichenrinde und Holz, Weihrauchharz mit Holzkohle, Nelken mit Vetiverwurzeln, Tabakblätter sowie Zitrone, Limette und Minze.",
+        width: 2000,
+        height: 2000,
+      },
+      ingredients: [
+        [406, 41, 595, 200],
+        [775, 311, 939, 457],
+        [639, 738, 822, 917],
+        [195, 712, 359, 896],
+        [51, 303, 222, 469],
+      ],
+    },
   },
   // Stand Junip (Shopify-Metafeld junip.rating_*), 11.12.2026
   rating: { average: 5, count: 3 },

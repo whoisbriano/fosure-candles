@@ -1,19 +1,19 @@
 import Image from "next/image";
 import type { ProductContent } from "@/lib/products/types";
 import { cn } from "@/lib/utils";
-import { ScentProfile } from "./scent-profile";
 
-// Triptychon (Brians Wahl, 12.12.2026): Kopfzeile über die volle Breite mit
-// dem Duftprofil rechts, darunter die drei Bilder lückenlos als ein Panorama
-// von hell nach dunkel. Eine Linie mit Punkten verbindet die drei Akte und
-// läuft nach der Basisnote aus, weil die im Raum bleibt. Am Handy stehen die
-// Noten untereinander, Bild links, ohne Linie.
+// Triptychon (Brians Wahl, 12.12.2026): Kopfzeile, darunter die drei Bilder
+// lückenlos als ein Panorama von hell nach dunkel. Eine Linie mit Punkten
+// verbindet die drei Akte und läuft nach der Basisnote aus, weil die im Raum
+// bleibt. Am Handy stehen die Noten untereinander, Bild links, ohne Linie.
+// Das Duftprofil hat eine eigene Sektion darunter (Brians Idee, 12.12.2026).
 export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
   const last = scent.tiers.length - 1;
   return (
     <section id="duft" aria-labelledby="scent-title" className="scroll-mt-8">
       <div className="container mx-auto max-w-7xl py-16 lg:py-24">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+        {/* Zwölfer-Raster, damit die Kopfzeile genau die linke Hälfte füllt. */}
+        <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="text-xs font-medium tracking-widest text-scent uppercase">
               Die Duftpyramide
@@ -27,9 +27,6 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
             <p className="mt-4 max-w-prose leading-relaxed text-muted-foreground">
               {scent.intro}
             </p>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8">
-            <ScentProfile intensity={scent.intensity} traits={scent.traits} />
           </div>
         </div>
 

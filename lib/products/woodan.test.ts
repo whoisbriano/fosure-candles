@@ -17,4 +17,20 @@ describe("woodan", () => {
       expect(existsSync(join(process.cwd(), "public", path)), path).toBe(true);
     }
   });
+
+  it("shows one group of ingredients in the plate photo for every scent facet", () => {
+    expect(woodan.scent.plate.ingredients).toHaveLength(
+      woodan.scent.traits.length
+    );
+  });
+
+  it("only credits scent facets with notes from the scent pyramid", () => {
+    const pyramid = woodan.scent.tiers.flatMap((tier) => tier.notes);
+    for (const trait of woodan.scent.traits) {
+      expect(trait.notes.length, trait.label).toBeGreaterThan(0);
+      for (const note of trait.notes) {
+        expect(pyramid, `${trait.label}: ${note}`).toContain(note);
+      }
+    }
+  });
 });

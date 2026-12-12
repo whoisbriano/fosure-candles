@@ -32,7 +32,29 @@ export type ScentTier = {
   image: ProductImage;
 };
 
-export type ScentTrait = { label: string; level: 1 | 2 | 3 | 4 | 5 };
+// Eine Facette des Duftprofils: wie stark sie ist und welche Noten der
+// Duftpyramide sie tragen.
+export type ScentTrait = {
+  label: string;
+  level: 1 | 2 | 3 | 4 | 5;
+  notes: string[];
+};
+
+// Umriss einer Zutatengruppe im Foto der Dufttafel, in Tausendsteln der
+// Bildkante.
+export type PlateBox = [
+  left: number,
+  top: number,
+  right: number,
+  bottom: number,
+];
+
+// Foto zur Dufttafel. Die Zeichnung darüber verlässt sich auf diesen Aufbau:
+// quadratisch, Grund reines Weiß, die Kerze von oben exakt in der Mitte
+// (Glasradius höchstens 100 ‰), die Zutaten im Kreis darum ab Radius 300 ‰.
+// Je Facette eine Gruppe, in der Reihenfolge von `traits`: die erste oben,
+// dann im Uhrzeigersinn.
+export type ScentPlate = { image: ProductImage; ingredients: PlateBox[] };
 
 // Ein Angebot in der Kaufbox, z. B. „2 Kerzen". Alle Angebote einer Seite
 // beziehen sich auf die Kerze dieser Seite.
@@ -66,6 +88,7 @@ export type ProductContent = {
     tiers: ScentTier[];
     intensity: string;
     traits: ScentTrait[];
+    plate: ScentPlate;
   };
   rating: { average: number; count: number };
   images: ProductImage[];

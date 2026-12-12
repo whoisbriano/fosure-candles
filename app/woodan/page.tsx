@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { PressStrip } from "@/components/product/press-strip";
 import { ProductHero } from "@/components/product/product-hero";
+import { ScentProfile } from "@/components/product/scent-profile";
 import { ScentPyramid } from "@/components/product/scent-pyramid";
 import { SiteHeader } from "@/components/product/site-header";
 import { buildOffers } from "@/lib/products/offers";
@@ -59,6 +60,7 @@ export default async function WoodanPage() {
         />
         <PressStrip />
         <ScentPyramid scent={woodan.scent} />
+        <ScentProfile scent={woodan.scent} />
       </main>
     </div>
   );
