@@ -6,8 +6,9 @@ status: configured
 
 ## Fonts
 
-- **Headline**: Inter Tight — Quelle: google
-- **Body**: Inter — Quelle: google
+- **Headline**: Instrument Serif — Quelle: google
+  - Wunsch-Schrift: PP Writer (Pangram Pangram). Wird eingebaut, sobald Fosure die Web-Lizenz und die Dateien hat.
+- **Body**: Onest — Quelle: google
 
 ## Farben
 
