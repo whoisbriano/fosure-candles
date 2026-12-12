@@ -86,22 +86,20 @@ export function ReviewsSection({
           ))}
         </ul>
 
-        <div className="mx-auto mt-10 max-w-prose text-center text-sm leading-relaxed">
-          <p className="text-muted-foreground">
-            Eine Auswahl. Alle Bewertungen stammen von {source.name}.{" "}
-            {source.verification}
-          </p>
+        {/* Ohne erklärenden Satz zu Quelle und Prüfung der Bewertungen: von
+            Brian am 12.12.2026 bewusst entfernt. */}
+        <p className="mt-10 text-center text-sm">
           <a
             href={source.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1 font-medium underline underline-offset-4"
+            className="inline-flex items-center gap-1 font-medium underline underline-offset-4"
           >
             Alle {source.count} Bewertungen bei {source.name} lesen
             <ArrowUpRight aria-hidden className="size-4" />
             <span className="sr-only"> (öffnet in neuem Tab)</span>
           </a>
-        </div>
+        </p>
       </div>
     </section>
   );

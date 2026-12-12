@@ -10,8 +10,6 @@ export const fosureReviewSource: ReviewSource = {
   score: 4.8,
   count: 60,
   asOf: "2026-12-12",
-  verification:
-    "„Verifiziert“ heißt: Trustpilot konnte bestätigen, dass ein Kauf oder Kontakt mit Fosure stattgefunden hat. Die übrigen Bewertungen sind nicht geprüft.",
 };
 
 // Eine Auswahl, Wort für Wort wie bei Trustpilot, Namen auf Vorname und

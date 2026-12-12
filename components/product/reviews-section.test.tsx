@@ -9,7 +9,6 @@ const source: ReviewSource = {
   score: 4.8,
   count: 60,
   asOf: "2026-12-12",
-  verification: "„Verifiziert“ heißt: Der Kauf wurde bestätigt.",
 };
 
 const reviews: Review[] = [
@@ -67,13 +66,8 @@ describe("ReviewsSection", () => {
     expect(within(card("Lara E.")).queryByText("Verifiziert")).toBeNull();
   });
 
-  it("says where the reviews come from, how they are checked, and links to all of them", () => {
+  it("links to all reviews at their source", () => {
     render(<ReviewsSection source={source} reviews={reviews} />);
-    expect(
-      screen.getByText(/Alle Bewertungen stammen von Trustpilot\./)
-    ).toHaveTextContent(
-      "Eine Auswahl. Alle Bewertungen stammen von Trustpilot. „Verifiziert“ heißt: Der Kauf wurde bestätigt."
-    );
     const link = screen.getByRole("link", {
       name: /^Alle 60 Bewertungen bei Trustpilot lesen/,
     });

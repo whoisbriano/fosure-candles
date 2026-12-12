@@ -21,7 +21,4 @@ export type ReviewSource = {
   count: number;
   // Stand von Note und Anzahl, ISO.
   asOf: string;
-  // Was "verifiziert" bei dieser Quelle heißt. Wer Bewertungen zeigt, muss
-  // sagen, ob und wie ihre Echtheit geprüft wird (§ 5b Abs. 3 UWG).
-  verification: string;
 };
