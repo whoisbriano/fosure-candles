@@ -62,6 +62,9 @@
   --color-cta-hover: hsl(var(--cta-hover));
   --color-cta-foreground: hsl(var(--cta-foreground));
 
+  --color-benefit: hsl(var(--benefit));
+  --color-benefit-foreground: hsl(var(--benefit-foreground));
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -142,13 +145,18 @@
        steht die Note immer zusätzlich als Text daneben. */
     --rating: 43 96% 50%;
 
-    /* Signalfarbe für den Kauf-Button und Spar-Hinweise: Zinnoberrot, wie die
-       roten Auszeichnungen in alten Frakturdrucken. Weiß darauf 5.2:1, im
-       Hover 6.6:1 (WCAG AA verlangt 4.5:1). Bewusst nur dort einsetzen, sonst
-       verliert der Button seine Wirkung. */
-    --cta: 10 80% 44%;
-    --cta-hover: 10 80% 38%;
-    --cta-foreground: 0 0% 100%;
+    /* Signalfarbe nur für den Kauf-Button: Bernstein #e0a20b (Brian,
+       12.12.2026). Weiß darauf hätte nur 2.3:1, deshalb dunkle Schrift:
+       8.1:1, im Hover 6.4:1 (WCAG AA verlangt 4.5:1). Bewusst nur dort
+       einsetzen, sonst verliert der Button seine Wirkung. */
+    --cta: 42.5 90.6% 46.1%;
+    --cta-hover: 42.5 90.6% 41%;
+    --cta-foreground: 24 20% 8%;
+
+    /* Vorteile eines Angebots (Rabatt, Gratis-Versand): Zinnoberrot, wie die
+       roten Auszeichnungen in alten Frakturdrucken. Weiß darauf 5.2:1. */
+    --benefit: 10 80% 44%;
+    --benefit-foreground: 0 0% 100%;
 
     --radius: 0.5rem;
   }

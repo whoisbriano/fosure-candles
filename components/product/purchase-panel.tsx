@@ -12,7 +12,7 @@ import { DeliveryEstimate } from "./delivery-estimate";
 
 // Rabatt und Gratis-Versand sehen gleich aus: beides ist ein Vorteil des Sets.
 const BENEFIT_TAG =
-  "rounded-sm bg-cta px-2 py-0.5 text-xs font-semibold text-cta-foreground";
+  "rounded-sm bg-benefit px-2 py-0.5 text-xs font-semibold text-benefit-foreground";
 
 type PurchasePanelProps = {
   offers: Offer[];
@@ -166,8 +166,8 @@ export function PurchasePanel({
           <a href={buildCartPermalink(selected.lines)}>
             {/* Ein gemeinsamer Span hält den MwSt.-Hinweis auf der Grundlinie
                 des Preises (der Button zentriert seine Kinder sonst einzeln).
-                Volle Deckkraft: Halbtransparentes Weiß auf Rot unterschreitet
-                bei kleiner Schrift den Mindestkontrast. */}
+                Volle Deckkraft: Halbtransparente Schrift auf der Signalfarbe
+                unterschreitet bei kleiner Schrift den Mindestkontrast. */}
             <span>
               Jetzt bestellen · {formatPrice(selected.total)}{" "}
               <span className="text-xs font-normal">inkl. MwSt.</span>
