@@ -44,6 +44,8 @@ export const woodan: ProductContent = {
     // Die drei Bilder folgen dem Intro als Verlauf von hell nach dunkel, jedes
     // mit eigenem Licht, Untergrund und Blickwinkel; vorher waren sie sich zu
     // ähnlich (Brian, 12.12.2026). KI-generiert mit Nano Banana 3.
+    // Neue Motive brauchen neue Dateinamen: Der Bild-Optimierer speichert
+    // nach Adresse und liefert sonst die alten Bilder weiter aus.
     tiers: [
       {
         id: "kopf",
@@ -55,7 +57,7 @@ export const woodan: ProductContent = {
         description:
           "Ein heller, frischer Auftakt, abgerundet mit einem Schuss Cognac.",
         image: {
-          src: "/images/woodan/duft-kopf.jpg",
+          src: "/images/woodan/duft-kopf-hell.jpg",
           alt: "Halbierte Zitrone mit Zestenlocke, Limettenspalten, frische Minze und ein Glas Cognac auf hellem Eichenholz im Morgenlicht",
           width: 1200,
           height: 1500,
@@ -71,7 +73,7 @@ export const woodan: ProductContent = {
         description:
           "Jetzt wird es warm und würzig: Nelke und Vetiver treffen auf Jasmin.",
         image: {
-          src: "/images/woodan/duft-herz.jpg",
+          src: "/images/woodan/duft-herz-warm.jpg",
           alt: "Jasminblüten, Nelken, Iriswurzel, ein Bündel Vetiver und eine Messingschale mit Gewürz auf rostbraunem Leinen, von oben im warmen Licht",
           width: 1200,
           height: 1500,
@@ -87,7 +89,7 @@ export const woodan: ProductContent = {
         description:
           "Süßer Tabak, Eichenholz und Weihrauch, weich gebettet auf Moschus.",
         image: {
-          src: "/images/woodan/duft-basis.jpg",
+          src: "/images/woodan/duft-basis-dunkel.jpg",
           alt: "Glimmendes Weihrauchharz in einer Messingschale mit aufsteigendem Rauch, ein Eichenscheit, getrocknete Tabakblätter und brauner Samt im Dunkeln",
           width: 1200,
           height: 1500,
