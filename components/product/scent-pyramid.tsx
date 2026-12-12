@@ -2,10 +2,6 @@ import Image from "next/image";
 import type { ProductContent } from "@/lib/products/types";
 import { ScentProfile } from "./scent-profile";
 
-// Kopf → Herz → Basis stufen sich nach unten ab, wie die Schichten einer
-// Duftpyramide.
-const STEP_OFFSET = ["", "lg:mt-12", "lg:mt-24"];
-
 export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
   return (
     <section id="duft" aria-labelledby="scent-title" className="scroll-mt-8">
@@ -28,12 +24,11 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
           </div>
         </div>
 
+        {/* Alle drei Noten auf einer Höhe (Brians Wunsch, 12.12.2026). Die
+            Reihenfolge der Pyramide tragen die Nummern 01–03. */}
         <ol className="grid gap-8 sm:grid-cols-3 lg:col-span-8">
           {scent.tiers.map((tier, index) => (
-            <li
-              key={tier.id}
-              className={`flex gap-6 sm:block ${STEP_OFFSET[index] ?? ""}`}
-            >
+            <li key={tier.id} className="flex gap-6 sm:block">
               <div className="relative aspect-4/5 w-28 shrink-0 self-start overflow-hidden rounded-sm bg-secondary sm:w-auto">
                 <Image
                   src={tier.image.src}
