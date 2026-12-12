@@ -10,30 +10,35 @@ import { ScentNotes } from "./scent-notes";
 
 // Geschützte Leerzeichen (\u00a0) halten Zahl und Einheit in einer Zeile.
 const BENEFITS = [
-  { icon: Flame, text: "Ca.\u00a050\u00a0Stunden Brenndauer" },
-  { icon: Leaf, text: "Vegan, CMR- & phthalatfrei" },
-  { icon: RotateCcw, text: "14\u00a0Tage kostenlose Rücksendung" },
-  { icon: HandHeart, text: "Handgegossen in Deutschland" },
+  { icon: Flame, term: "Brenndauer", fact: "ca.\u00a050\u00a0Stunden" },
+  { icon: Leaf, term: "Rezeptur", fact: "vegan, CMR- & phthalatfrei" },
+  { icon: RotateCcw, term: "Rücksendung", fact: "14\u00a0Tage kostenlos" },
+  { icon: HandHeart, term: "Herkunft", fact: "handgegossen in Deutschland" },
 ] as const;
 
-// Eine Reihe aus vier gleichen Feldern, sobald der Platz reicht
-// (Container-Abfrage statt Bildschirmbreite: Am Tablet ist die Spalte
-// schmaler als am Handy quer).
+// Steckbrief (Brians Wahl, 12.12.2026): Begriff mit Icon links, Wert rechts,
+// Haarlinien zwischen den Zeilen. Liest sich wie ein Produktetikett.
 function Benefits({ className }: { className?: string }) {
   return (
-    <div className={cn("@container border-t border-border", className)}>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 text-center text-sm @lg:grid-cols-4 @lg:gap-x-0 @lg:divide-x @lg:divide-border">
-        {BENEFITS.map(({ icon: Icon, text }) => (
-          <li
-            key={text}
-            className="flex flex-col items-center gap-2 px-2 text-balance"
-          >
-            <Icon className="size-5 shrink-0 text-scent" aria-hidden />
-            {text}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <dl
+      className={cn(
+        "divide-y divide-border border-t border-border text-sm",
+        className
+      )}
+    >
+      {BENEFITS.map(({ icon: Icon, term, fact }) => (
+        <div
+          key={term}
+          className="flex items-center justify-between gap-6 py-3"
+        >
+          <dt className="flex items-center gap-2.5 text-muted-foreground">
+            <Icon className="size-4 shrink-0 text-scent" aria-hidden />
+            {term}
+          </dt>
+          <dd className="text-right">{fact}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -80,7 +85,7 @@ export function ProductHero({
               sie weiter nach den Zahlarten, sonst schieben sie sich vor die
               Kaufbox. display:none blendet die jeweils andere Reihe auch für
               Screenreader aus. */}
-          <Benefits className="mt-10 hidden pt-8 lg:block" />
+          <Benefits className="mt-10 hidden lg:block" />
         </div>
 
         <div className="lg:col-start-2 lg:row-start-2 lg:max-w-xl">
@@ -108,7 +113,7 @@ export function ProductHero({
             <PaymentIcons />
           </div>
 
-          <Benefits className="mt-12 pt-10 lg:hidden" />
+          <Benefits className="mt-12 lg:hidden" />
         </div>
       </div>
     </section>

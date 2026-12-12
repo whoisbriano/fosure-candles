@@ -2,7 +2,7 @@ import Image from "next/image";
 
 // Nur das Logo: Die Landingpage soll auf den Kauf fokussieren und keine
 // Absprünge in den Shop anbieten. Versand steht in der Kaufbox,
-// "Handgegossen in Deutschland" in den Vorteilen unter dem Bestell-Button.
+// "Handgegossen in Deutschland" im Steckbrief (Desktop unter der Galerie).
 export function SiteHeader() {
   return (
     <header>
