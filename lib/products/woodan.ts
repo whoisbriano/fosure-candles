@@ -38,7 +38,7 @@ export const woodan: ProductContent = {
     { label: "Herkunft", value: "Deutschland" },
   ],
   scent: {
-    headline: "So riecht Woodan.",
+    headline: "So riecht Woodan",
     intro:
       "Ein Duft in drei Akten: Er beginnt hell und frisch, wird warm und würzig und bleibt als weicher Rauch im Raum.",
     // Die drei Bilder folgen dem Intro als Verlauf von hell nach dunkel, jedes
