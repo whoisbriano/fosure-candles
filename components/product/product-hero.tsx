@@ -1,6 +1,7 @@
 import { Flame, HandHeart, Leaf, RotateCcw } from "lucide-react";
 import type { Offer } from "@/lib/products/offers";
 import type { ProductContent } from "@/lib/products/types";
+import { cn } from "@/lib/utils";
 import { PaymentIcons } from "./payment-icons";
 import { ProductGallery } from "./product-gallery";
 import { PurchasePanel } from "./purchase-panel";
@@ -14,6 +15,27 @@ const BENEFITS = [
   { icon: RotateCcw, text: "14\u00a0Tage kostenlose Rücksendung" },
   { icon: HandHeart, text: "Handgegossen in Deutschland" },
 ] as const;
+
+// Eine Reihe aus vier gleichen Feldern, sobald der Platz reicht
+// (Container-Abfrage statt Bildschirmbreite: Am Tablet ist die Spalte
+// schmaler als am Handy quer).
+function Benefits({ className }: { className?: string }) {
+  return (
+    <div className={cn("@container border-t border-border", className)}>
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 text-center text-sm @lg:grid-cols-4 @lg:gap-x-0 @lg:divide-x @lg:divide-border">
+        {BENEFITS.map(({ icon: Icon, text }) => (
+          <li
+            key={text}
+            className="flex flex-col items-center gap-2 px-2 text-balance"
+          >
+            <Icon className="size-5 shrink-0 text-scent" aria-hidden />
+            {text}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 type ProductHeroProps = {
   product: ProductContent;
@@ -52,6 +74,13 @@ export function ProductHero({
 
         <div className="lg:sticky lg:top-10 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:w-full lg:max-w-lg lg:self-start lg:justify-self-end">
           <ProductGallery images={product.images} />
+          {/* Am Desktop ist die Kaufbox-Spalte deutlich länger als die
+              Galerie. Die Vorteile füllen deshalb die Fläche unter den
+              Vorschaubildern (Brians Wunsch, 12.12.2026). Am Handy stehen
+              sie weiter nach den Zahlarten, sonst schieben sie sich vor die
+              Kaufbox. display:none blendet die jeweils andere Reihe auch für
+              Screenreader aus. */}
+          <Benefits className="mt-10 hidden pt-8 lg:block" />
         </div>
 
         <div className="lg:col-start-2 lg:row-start-2 lg:max-w-xl">
@@ -79,22 +108,7 @@ export function ProductHero({
             <PaymentIcons />
           </div>
 
-          {/* Eine Reihe aus vier gleichen Feldern, sobald die Spalte breit
-              genug ist (Container-Abfrage statt Bildschirmbreite: Am Tablet
-              ist die Spalte schmaler als am Handy quer). */}
-          <div className="@container mt-12 border-t border-border pt-10">
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-8 text-center text-sm @lg:grid-cols-4 @lg:gap-x-0 @lg:divide-x @lg:divide-border">
-              {BENEFITS.map(({ icon: Icon, text }) => (
-                <li
-                  key={text}
-                  className="flex flex-col items-center gap-2 px-2 text-balance"
-                >
-                  <Icon className="size-5 shrink-0 text-scent" aria-hidden />
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <Benefits className="mt-12 pt-10 lg:hidden" />
         </div>
       </div>
     </section>
