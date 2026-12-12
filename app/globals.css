@@ -146,12 +146,14 @@
     --rating: 43 96% 50%;
 
     /* Signalfarbe nur für den Kauf-Button: Bernstein #e0a20b mit weißer
-       Schrift (Brians Entscheidung, 12.12.2026). Bewusst nur dort einsetzen,
-       sonst verliert der Button seine Wirkung.
-       ACHTUNG, vor dem Launch klären: Weiß auf diesem Bernstein hat nur
-       2.2:1, im Hover 2.8:1. WCAG AA verlangt 4.5:1 (BFSG). Mit Weiß erfüllt
-       das erst ein deutlich dunklerer Ton (ab etwa #9a6f08), mit diesem Ton
-       nur dunkle Schrift (24 20% 8%: 8.1:1). */
+       Schrift. Bewusst nur dort einsetzen, sonst verliert der Button seine
+       Wirkung.
+       Farbe und Schrift sind Brians Entscheidung (12.12.2026), von ihm in
+       Kenntnis des Kontrasts bestätigt: nicht ohne Rückfrage ändern. Weiß
+       auf diesem Bernstein hat 2.2:1, im Hover 2.8:1, WCAG AA nennt 4.5:1.
+       Falls das einmal erfüllt werden muss: mit Weiß erst ab einem deutlich
+       dunkleren Ton (etwa #9a6f08), mit diesem Ton nur mit dunkler Schrift
+       (24 20% 8%: 8.1:1). */
     --cta: 42.5 90.6% 46.1%;
     --cta-hover: 42.5 90.6% 41%;
     --cta-foreground: 0 0% 100%;
