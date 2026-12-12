@@ -166,8 +166,9 @@ export function PurchasePanel({
           <a href={buildCartPermalink(selected.lines)}>
             {/* Ein gemeinsamer Span hält den MwSt.-Hinweis auf der Grundlinie
                 des Preises (der Button zentriert seine Kinder sonst einzeln).
-                Volle Deckkraft: Halbtransparente Schrift auf der Signalfarbe
-                unterschreitet bei kleiner Schrift den Mindestkontrast. */}
+                Volle Deckkraft: Die kleine Schrift hat auf der Signalfarbe
+                ohnehin wenig Kontrast (siehe --cta in globals.css),
+                halbtransparent wäre sie kaum noch lesbar. */}
             <span>
               Jetzt bestellen · {formatPrice(selected.total)}{" "}
               <span className="text-xs font-normal">inkl. MwSt.</span>

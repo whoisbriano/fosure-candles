@@ -145,13 +145,16 @@
        steht die Note immer zusätzlich als Text daneben. */
     --rating: 43 96% 50%;
 
-    /* Signalfarbe nur für den Kauf-Button: Bernstein #e0a20b (Brian,
-       12.12.2026). Weiß darauf hätte nur 2.3:1, deshalb dunkle Schrift:
-       8.1:1, im Hover 6.4:1 (WCAG AA verlangt 4.5:1). Bewusst nur dort
-       einsetzen, sonst verliert der Button seine Wirkung. */
+    /* Signalfarbe nur für den Kauf-Button: Bernstein #e0a20b mit weißer
+       Schrift (Brians Entscheidung, 12.12.2026). Bewusst nur dort einsetzen,
+       sonst verliert der Button seine Wirkung.
+       ACHTUNG, vor dem Launch klären: Weiß auf diesem Bernstein hat nur
+       2.2:1, im Hover 2.8:1. WCAG AA verlangt 4.5:1 (BFSG). Mit Weiß erfüllt
+       das erst ein deutlich dunklerer Ton (ab etwa #9a6f08), mit diesem Ton
+       nur dunkle Schrift (24 20% 8%: 8.1:1). */
     --cta: 42.5 90.6% 46.1%;
     --cta-hover: 42.5 90.6% 41%;
-    --cta-foreground: 24 20% 8%;
+    --cta-foreground: 0 0% 100%;
 
     /* Vorteile eines Angebots (Rabatt, Gratis-Versand): Zinnoberrot, wie die
        roten Auszeichnungen in alten Frakturdrucken. Weiß darauf 5.2:1. */
