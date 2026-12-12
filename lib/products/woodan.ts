@@ -151,8 +151,8 @@ export const woodan: ProductContent = {
     price: { amount: 30, currencyCode: "EUR" },
   },
   // Mini-Bilder: KI-generiert (Nano Banana 3) aus den Shopify-Produktfotos.
-  // Die Set-Preise (55 € / 75 €) muss Shopify als Rabatt kennen, sonst
-  // berechnet der Checkout 2 × bzw. 3 × Einzelpreis.
+  // Die Set-Preise (50 € / 70 €, Brian 12.12.2026) muss Shopify als Rabatt
+  // kennen, sonst berechnet der Checkout 2 × bzw. 3 × Einzelpreis.
   offers: [
     {
       id: "mini",
@@ -180,7 +180,7 @@ export const woodan: ProductContent = {
       size: "je 220 g",
       image: offerImage("double"),
       quantity: 2,
-      price: 55,
+      price: 50,
       inShop: true,
     },
     {
@@ -189,7 +189,7 @@ export const woodan: ProductContent = {
       size: "je 220 g",
       image: offerImage("triple"),
       quantity: 3,
-      price: 75,
+      price: 70,
       inShop: true,
     },
   ],
