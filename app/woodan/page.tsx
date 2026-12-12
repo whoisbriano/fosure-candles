@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { PressStrip } from "@/components/product/press-strip";
 import { ProductHero } from "@/components/product/product-hero";
+import { ReviewsSection } from "@/components/product/reviews-section";
 import { ScentProfile } from "@/components/product/scent-profile";
 import { ScentPyramid } from "@/components/product/scent-pyramid";
 import { SiteHeader } from "@/components/product/site-header";
 import { buildOffers } from "@/lib/products/offers";
 import { woodan } from "@/lib/products/woodan";
+import { fosureReviewSource, fosureReviews } from "@/lib/reviews/fosure";
 import { getPurchaseData } from "@/lib/shopify/product";
 import type { PurchaseData } from "@/lib/shopify/purchase-data";
 
@@ -63,6 +65,7 @@ export default async function WoodanPage() {
         <PressStrip />
         <ScentPyramid scent={woodan.scent} />
         <ScentProfile scent={woodan.scent} />
+        <ReviewsSection source={fosureReviewSource} reviews={fosureReviews} />
       </main>
     </div>
   );
