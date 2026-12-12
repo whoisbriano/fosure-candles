@@ -1,25 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, JetBrains_Mono, Onest } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/app/globals.css";
 
-const fontHeading = Inter_Tight({
+// Serife wie auf dem Kerzen-Etikett ("Fragrance: Woodan").
+const fontHeading = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
   variable: "--font-family-heading",
   display: "swap",
 });
 
-const fontSans = Inter({
+const fontSans = Onest({
   subsets: ["latin"],
   variable: "--font-family-sans",
   display: "swap",
 });
 
+// Nur noch für die Fehler-ID auf den Fehlerseiten. Ohne Vorladen kostet die
+// Schrift auf den Landingpages keine Anfrage.
 const fontMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-family-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

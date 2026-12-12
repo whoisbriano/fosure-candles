@@ -55,9 +55,22 @@
   --color-warning: hsl(var(--warning));
   --color-warning-foreground: hsl(var(--warning-foreground));
 
+  --color-scent: hsl(var(--scent));
+  --color-rating: hsl(var(--rating));
+
+  --color-cta: hsl(var(--cta));
+  --color-cta-hover: hsl(var(--cta-hover));
+  --color-cta-foreground: hsl(var(--cta-foreground));
+
+  --color-benefit: hsl(var(--benefit));
+  --color-benefit-foreground: hsl(var(--benefit-foreground));
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
+  /* Bogen des Fosure-Etiketts: halbe Fensterbreite breit, 34,6 % der
+     Fensterhöhe hoch (aus der Druckvorlage gemessen, flacher als ein Halbkreis). */
+  --radius-label-arch: 50% 34.6%;
 
   /* next/font setzt --font-family-* auf <body>; Fallback, falls nicht geladen */
   --font-sans: var(--font-family-sans, ui-sans-serif), system-ui, sans-serif;
@@ -90,79 +103,142 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 222.2 47.4% 11.2%;
+    --foreground: 0 0% 4.3%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 38%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
+    --popover-foreground: 0 0% 4.3%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
+    --card-foreground: 0 0% 4.3%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 82%;
 
     --primary: 0 0% 4.3%;
-    --primary-foreground: 210 40% 98%;
+    --primary-foreground: 0 0% 100%;
 
     --secondary: 47 24.3% 92.7%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary-foreground: 0 0% 4.3%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 47 24.3% 92.7%;
+    --accent-foreground: 0 0% 4.3%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 100%;
 
     --success: 142 71% 45%;
-    --success-foreground: 210 40% 98%;
+    --success-foreground: 0 0% 100%;
 
     --warning: 38 92% 50%;
-    --warning-foreground: 222.2 47.4% 11.2%;
+    --warning-foreground: 0 0% 4.3%;
 
-    /* Fokus-Ring ≥ 3:1 zum Hintergrund (WCAG 1.4.11): 4.7:1 hell, 12:1 dunkel */
-    --ring: 215.4 16.3% 46.9%;
+    /* Fokus-Ring ≥ 3:1 zum Hintergrund (WCAG 1.4.11): 5.7:1 hell, 12:1 dunkel */
+    --ring: 0 0% 40%;
+
+    /* Akzentfarbe der jeweiligen Duftwelt, siehe .scent-* unten */
+    --scent: 30 45% 38%;
+
+    /* Bewertungssterne. Gelb hat auf hellem Grund wenig Kontrast, deshalb
+       steht die Note immer zusätzlich als Text daneben. */
+    --rating: 43 96% 50%;
+
+    /* Signalfarbe nur für den Kauf-Button: Bernstein #e0a20b mit weißer
+       Schrift. Bewusst nur dort einsetzen, sonst verliert der Button seine
+       Wirkung.
+       Farbe und Schrift sind Brians Entscheidung (12.12.2026), von ihm in
+       Kenntnis des Kontrasts bestätigt: nicht ohne Rückfrage ändern. Weiß
+       auf diesem Bernstein hat 2.2:1, im Hover 2.8:1, WCAG AA nennt 4.5:1.
+       Falls das einmal erfüllt werden muss: mit Weiß erst ab einem deutlich
+       dunkleren Ton (etwa #9a6f08), mit diesem Ton nur mit dunkler Schrift
+       (24 20% 8%: 8.1:1). */
+    --cta: 42.5 90.6% 46.1%;
+    --cta-hover: 42.5 90.6% 41%;
+    --cta-foreground: 0 0% 100%;
+
+    /* Vorteile eines Angebots (Rabatt, Gratis-Versand): Zinnoberrot, wie die
+       roten Auszeichnungen in alten Frakturdrucken. Weiß darauf 5.2:1. */
+    --benefit: 10 80% 44%;
+    --benefit-foreground: 0 0% 100%;
 
     --radius: 0.5rem;
   }
 
   .dark {
-    --background: 222.2 47.4% 11.2%;
-    --foreground: 210 40% 98%;
+    --background: 0 0% 4.3%;
+    --foreground: 0 0% 98%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 64%;
 
-    --popover: 222.2 47.4% 11.2%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 0 0% 4.3%;
+    --popover-foreground: 0 0% 98%;
 
-    --card: 222.2 47.4% 11.2%;
-    --card-foreground: 210 40% 98%;
+    --card: 0 0% 4.3%;
+    --card-foreground: 0 0% 98%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 20%;
 
     --primary: 0 0% 95.7%;
-    --primary-foreground: 222.2 47.4% 11.2%;
+    --primary-foreground: 0 0% 4.3%;
 
     --secondary: 47 24.3% 7.3%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary-foreground: 0 0% 98%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
     --success: 142 71% 35%;
-    --success-foreground: 210 40% 98%;
+    --success-foreground: 0 0% 98%;
 
     --warning: 38 92% 40%;
-    --warning-foreground: 210 40% 98%;
+    --warning-foreground: 0 0% 98%;
 
-    --ring: 212.7 26.8% 83.9%;
+    --ring: 0 0% 83%;
+  }
+
+  /*
+    Duftwelten: Jede Kerze bekommt ihre eigene Stimmung. Die Klasse kommt auf
+    den Seiten-Wrapper und überschreibt nur die Töne.
+    Woodan = Tabak, Cognac, Eiche: fast weißes Papier mit einem Hauch Wärme,
+    warmes Schwarz und Cognac als Akzent. Die Dunkelheit liefern die Bilder,
+    nicht die Seite.
+  */
+  .scent-woodan {
+    --background: 40 20% 99%;
+    --foreground: 24 20% 8%;
+
+    --muted: 40 12% 95%;
+    --muted-foreground: 30 8% 32%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 20% 8%;
+
+    /* Hinterlegt das gewählte Angebot: einen Hauch dunkler als die Seite */
+    --card: 40 14% 97%;
+    --card-foreground: 24 20% 8%;
+
+    --border: 40 8% 88%;
+    /* Rahmen von Bedienelementen ≥ 3:1 zum Hintergrund (WCAG 1.4.11): 3.75:1 */
+    --input: 35 8% 50%;
+
+    --primary: 24 20% 8%;
+    --primary-foreground: 40 20% 99%;
+
+    --secondary: 40 12% 95%;
+    --secondary-foreground: 24 20% 8%;
+
+    --accent: 40 12% 95%;
+    --accent-foreground: 24 20% 8%;
+
+    --ring: 26 62% 30%;
+    --scent: 26 62% 30%;
   }
 }
 
