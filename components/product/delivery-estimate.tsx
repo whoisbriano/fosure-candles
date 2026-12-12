@@ -1,29 +1,18 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Image from "next/image";
-import {
-  CARRIER,
-  CARRIER_LOGO,
-  DELIVERY_DAYS,
-  formatDeliveryWindow,
-} from "@/lib/delivery";
+import { CARRIER, DELIVERY_DAYS, formatDeliveryWindow } from "@/lib/delivery";
+import { DhlWordmark } from "./dhl-wordmark";
 
 const subscribe = () => () => {};
 
-// Das Logo ersetzt das Wort: Man erkennt den Versender schneller am gelben
-// Feld als am Schriftzug. Screenreader lesen weiter "DHL" als Text, das Bild
-// selbst ist für sie leer.
+// Der Schriftzug ersetzt das Wort und steht in Textfarbe, so liest er sich
+// wie ein Wort im Satz. Screenreader lesen weiter "DHL" als Text, die Grafik
+// selbst ist für sie stumm.
 function Carrier() {
   return (
     <>
-      <Image
-        src={CARRIER_LOGO.src}
-        alt=""
-        width={CARRIER_LOGO.width}
-        height={CARRIER_LOGO.height}
-        className="mx-0.5 inline-block h-3.5 w-auto rounded-xs align-middle"
-      />
+      <DhlWordmark className="mx-0.5 inline-block h-2.5 w-auto align-middle" />
       <span className="sr-only">{CARRIER}</span>
     </>
   );

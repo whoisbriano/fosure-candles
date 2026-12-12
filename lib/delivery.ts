@@ -6,13 +6,6 @@ export const DELIVERY_DAYS: DeliveryDays = { min: 1, max: 3 };
 // Laut Brian (11.12.2026) verschickt Fosure mit DHL. Im Shop steht das bisher
 // nirgends, die Versandseite dort ist leer.
 export const CARRIER = "DHL";
-// Vektor-Logo aus Wikimedia Commons (DHL_Logo.svg, als Schriftlogo
-// gemeinfrei, Markenrechte bei DHL), auf Rechteck und Schriftzug reduziert.
-export const CARRIER_LOGO = {
-  src: "/images/shipping/dhl.svg",
-  width: 176,
-  height: 39,
-};
 
 const WEEKDAY_LABELS = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];
 const MONTH_LABELS = [

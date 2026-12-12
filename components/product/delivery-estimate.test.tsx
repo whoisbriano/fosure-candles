@@ -10,11 +10,15 @@ describe("DeliveryEstimate", () => {
     );
   });
 
-  it("shows the DHL logo in place of the word, which stays for screen readers", () => {
+  it("shows the DHL wordmark in text color, the word stays for screen readers", () => {
     const { container } = render(<DeliveryEstimate />);
-    const logo = container.querySelector("img");
-    expect(logo?.getAttribute("src")).toContain("dhl.svg");
-    expect(logo).toHaveAttribute("alt", "");
+    const wordmark = container.querySelector("svg");
+    expect(wordmark).toHaveAttribute("aria-hidden", "true");
+    expect(wordmark?.querySelector("path")).toHaveAttribute(
+      "fill",
+      "currentColor"
+    );
+    expect(container.querySelector("img")).toBeNull();
     expect(container.querySelector(".sr-only")).toHaveTextContent(/^DHL$/);
   });
 });
