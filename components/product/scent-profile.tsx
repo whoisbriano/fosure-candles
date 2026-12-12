@@ -6,6 +6,7 @@ import type {
   ScentTrait,
 } from "@/lib/products/types";
 import { cn } from "@/lib/utils";
+import { NotePills } from "./note-pills";
 import { RevealOnView } from "./reveal-on-view";
 
 // Ein Wort je Stufe trägt den Wert, die Fläche zeigt ihn nur. So muss niemand
@@ -70,7 +71,7 @@ function calloutLayout(side: Side, box: PlateBox, axisY: number) {
   if (side === "top") {
     const start = toBoard({ x: CENTER, y: top - gap });
     const end = { x: start.x, y: start.y - 34 };
-    return { start, end, anchor: { x: end.x, y: end.y - 8 } };
+    return { start, end, anchor: { x: end.x, y: end.y - 14 } };
   }
   const direction = side === "right" ? 1 : -1;
   const edge = side === "right" ? right : left;
@@ -139,7 +140,7 @@ export function ScentProfile({ scent }: { scent: ProductContent["scent"] }) {
           </p>
         </header>
 
-        <RevealOnView className="group/plate relative mt-14 lg:mt-10 lg:aspect-video">
+        <RevealOnView className="group/plate relative mt-14 lg:aspect-video">
           {/* Lage und Größe des Fotos auf der Tafel folgen aus BOARD, deshalb
               als Variablen statt als feste Klassen. Am Handy reicht das Foto
               bis an den Bildschirmrand. */}
@@ -236,9 +237,16 @@ export function ScentProfile({ scent }: { scent: ProductContent["scent"] }) {
                           </span>
                         </p>
                       </div>
-                      <p className="mt-1 text-sm text-muted-foreground lg:mt-0">
-                        {trait.notes.join(" · ")}
-                      </p>
+                      {/* Dieselben Marken wie in der Duftpyramide, zur
+                          Tafel hin ausgerichtet wie die Schrift darüber. */}
+                      <NotePills
+                        notes={trait.notes}
+                        className={cn(
+                          "mt-2",
+                          side === "left" && "lg:justify-end",
+                          side === "top" && "lg:justify-center"
+                        )}
+                      />
                     </div>
                   </div>
                   {/* Nur am Laptop: Linie von der Zutat zur Schrift. Wer mit

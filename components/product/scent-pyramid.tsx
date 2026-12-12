@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { ProductContent } from "@/lib/products/types";
 import { cn } from "@/lib/utils";
+import { NotePills } from "./note-pills";
 
 // Triptychon (Brians Wahl, 12.12.2026): Kopfzeile, darunter die drei Bilder
 // lückenlos als ein Panorama von hell nach dunkel. Eine Linie mit Punkten
@@ -76,19 +77,7 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {tier.description}
                 </p>
-                {/* Feine Marken, leicht in der Duftfarbe getönt (Brian,
-                    12.12.2026). Braun statt Rot: Rot gehört in der Kaufbox
-                    den Vorteilen. */}
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {tier.notes.map((note) => (
-                    <li
-                      key={note}
-                      className="rounded-full bg-scent/10 px-3 py-1 text-xs"
-                    >
-                      {note}
-                    </li>
-                  ))}
-                </ul>
+                <NotePills notes={tier.notes} className="mt-5" />
               </div>
             </li>
           ))}

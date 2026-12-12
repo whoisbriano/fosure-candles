@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import type { ProductContent } from "@/lib/products/types";
 import { ScentProfile } from "./scent-profile";
 
@@ -42,15 +42,23 @@ const facet = (name: string) =>
   screen.getByRole("heading", { level: 3, name }).closest("li")!;
 
 describe("ScentProfile", () => {
-  it("lists every facet with its level in words, its step on the scale and its notes", () => {
+  it("lists every facet with its level in words and its step on the scale", () => {
     render(<ScentProfile scent={scent} />);
-    expect(screen.getAllByRole("listitem")).toHaveLength(5);
+    expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(5);
     expect(facet("Holzig")).toHaveTextContent("prägend · 5 von 5");
-    expect(facet("Holzig")).toHaveTextContent("Eiche · Irisholz");
     expect(facet("Rauchig")).toHaveTextContent("deutlich · 4 von 5");
     expect(facet("Süß")).toHaveTextContent("spürbar · 3 von 5");
     expect(facet("Frisch")).toHaveTextContent("dezent · 2 von 5");
-    expect(facet("Frisch")).toHaveTextContent("Zitrone · Limette · Minze");
+  });
+
+  it("names the notes behind each facet as separate tags", () => {
+    render(<ScentProfile scent={scent} />);
+    const notes = (name: string) =>
+      within(facet(name))
+        .getAllByRole("listitem")
+        .map((item) => item.textContent);
+    expect(notes("Holzig")).toEqual(["Eiche", "Irisholz"]);
+    expect(notes("Frisch")).toEqual(["Zitrone", "Limette", "Minze"]);
   });
 
   it("announces each facet once, although its name also labels the photo", () => {
