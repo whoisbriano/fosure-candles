@@ -9,4 +9,12 @@ describe("DeliveryEstimate", () => {
       /^Auf Lager\. Mit DHL voraussichtlich bei dir: /
     );
   });
+
+  it("shows the DHL logo in place of the word, which stays for screen readers", () => {
+    const { container } = render(<DeliveryEstimate />);
+    const logo = container.querySelector("img");
+    expect(logo?.getAttribute("src")).toContain("dhl.svg");
+    expect(logo).toHaveAttribute("alt", "");
+    expect(container.querySelector(".sr-only")).toHaveTextContent(/^DHL$/);
+  });
 });
