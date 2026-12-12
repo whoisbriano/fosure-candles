@@ -79,9 +79,15 @@ export function ScentPyramid({ scent }: { scent: ProductContent["scent"] }) {
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                   {tier.description}
                 </p>
-                <ul className="mt-4 flex flex-wrap gap-x-2 text-sm">
+                {/* Feine Marken, leicht in der Duftfarbe getönt (Brian,
+                    12.12.2026). Braun statt Rot: Rot gehört in der Kaufbox
+                    den Vorteilen. */}
+                <ul className="mt-5 flex flex-wrap gap-2">
                   {tier.notes.map((note) => (
-                    <li key={note} className="not-last:after:content-[',']">
+                    <li
+                      key={note}
+                      className="rounded-full bg-scent/10 px-3 py-1 text-xs"
+                    >
                       {note}
                     </li>
                   ))}
